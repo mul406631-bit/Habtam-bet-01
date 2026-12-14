@@ -1,0 +1,70 @@
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+html,body{height:100%;overflow:hidden;background:#1b3a10;font-family:'Trebuchet MS','Segoe UI',Arial,sans-serif;font-weight:800;color:#fff;touch-action:manipulation}
+#bgblur{position:fixed;inset:-5%;background:#1b3a10 center/cover;filter:blur(16px) brightness(.55)}
+#stage{position:fixed;left:50%;top:50%;width:1672px;height:941px;margin:-470px 0 0 -836px;transform-origin:center}
+#stage>*{position:absolute}
+#c{left:0;top:0;width:1672px;height:941px}
+.gold{color:#ffd23a}
+#wallet{left:548px;top:15px;width:472px;height:77px;border-radius:40px;background:linear-gradient(#4a1e08,#1c0a02);border:4px solid #ffc21a;box-shadow:0 0 22px #ffb300aa,inset 0 0 14px #000;display:flex;align-items:center;padding:0 8px 0 10px;gap:14px}
+.cn{width:56px;height:56px;border-radius:50%;background:radial-gradient(#fff2a0,#ffb300 60%,#a05a00);border:3px solid #fff0a0;display:grid;place-items:center;font-style:normal;font-size:34px;color:#8a4a00;flex:none}
+#wallet b{flex:1;text-align:center;font-size:46px;color:#ffd23a;text-shadow:0 3px 0 #7a3a00}
+#topup{width:62px;height:62px;border-radius:50%;background:radial-gradient(#7dff6a,#14a52a);border:3px solid #cfffc0;font-size:48px;line-height:50px;box-shadow:0 0 14px #3bff4a}
+.tb{top:12px;height:96px;border-radius:22px;background:linear-gradient(#4a2a9a,#1a0a50);border:4px solid #b79cff;box-shadow:0 0 18px #8a5aff,inset 0 0 12px #000a;font-size:23px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.tb span{font-size:42px}
+.tb:active,.pb:active,#spin:active,.rb:active,.chip:active{transform:scale(.94)}
+#win{left:8px;top:418px;width:327px;height:352px;border-radius:26px;background:linear-gradient(#10184a,#080c2a);border:4px solid #ffc21a;box-shadow:0 0 18px #ffb30088,inset 0 0 18px #000;padding:10px 14px}
+#win h3{font-size:36px;color:#ffd23a;text-shadow:0 3px 0 #7a3a00;margin-bottom:6px}
+#wl{list-style:none;font-size:26px}
+#wl li{display:flex;align-items:center;gap:12px;height:57px;animation:slin .5s}
+@keyframes slin{from{transform:translateX(-40px);opacity:0}}
+#wl .av{width:50px;height:50px;border-radius:50%;background:linear-gradient(#7fd2ff,#3a6bff);border:2px solid #fff;display:grid;place-items:center;font-size:28px;flex:none}
+#wl b{flex:1;font-size:25px}#wl em{font-style:normal;color:#ffd23a;font-size:23px}
+.jp{border-radius:34px;text-align:center;border:4px solid #fff8;box-shadow:0 0 22px var(--g),inset 0 0 18px #0008;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05}
+.jp small{font-size:34px;text-shadow:0 3px 0 #0008}.jp b{font-size:38px;color:#ffe44a;text-shadow:0 0 14px #ff9a00,0 3px 0 #6a3000}
+#j1{background:linear-gradient(#e02a1a,#7a0a0a);--g:#ff3a2a}#j2{background:linear-gradient(#a03aff,#4a0a8a);--g:#b45aff}#j3{background:linear-gradient(#2a7aff,#0a2a8a);--g:#3a9aff}#j4{background:linear-gradient(#2a8a2a,#0a4a14);--g:#4ad04a}
+.jp.hit{animation:hit .4s infinite alternate}@keyframes hit{to{transform:scale(1.05);filter:brightness(1.4)}}
+#bet{left:15px;top:815px;width:405px;height:110px;border-radius:30px;background:linear-gradient(#2a1208,#100602);border:4px solid #ffc21a;box-shadow:0 0 18px #ffb30088,inset 0 0 14px #000;text-align:center}
+#bet h4{font-size:30px;line-height:36px;margin-top:2px}#bet div{display:flex;align-items:center;justify-content:space-between;padding:0 14px}
+#bet b{font-size:52px;color:#ffd23a;text-shadow:0 3px 0 #7a3a00}
+.rb{width:64px;height:64px;border-radius:16px;background:linear-gradient(#4aa0ff,#1b4fe0);border:3px solid #bfe0ff;font-size:54px;line-height:50px;box-shadow:0 0 12px #3a8aff}
+.chip{top:812px;width:112px;height:112px;border-radius:50%;font-size:52px;background:radial-gradient(circle at 35% 30%,#fff6,#0000 40%),radial-gradient(circle,var(--c) 55%,#000a 130%);border:6px dashed #fffe;box-shadow:0 0 0 4px var(--c),0 0 14px #000a;text-shadow:0 3px 3px #000a;transition:.15s}
+.chip.on{transform:scale(1.12);box-shadow:0 0 0 4px #ffe27a,0 0 26px #ffd23a}
+.pb{top:815px;width:166px;height:108px;border-radius:26px;background:linear-gradient(#7a3aff,#2a0a8a);border:4px solid #d0b0ff;box-shadow:0 0 18px #8a5aff,inset 0 0 12px #0008;font-size:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.pb i{font-style:normal;font-size:46px}#auto{left:1090px}#max{left:1268px;width:157px}
+#auto.on{background:linear-gradient(#ff7a1a,#c02a00);border-color:#ffd08a;box-shadow:0 0 22px #ff8a00}
+#spin{left:1438px;top:802px;width:222px;height:126px;border-radius:40px;background:linear-gradient(#7dff4a,#14b400 55%,#087a00);border:5px solid #d8ffb8;box-shadow:0 0 26px #3bff2a,inset 0 4px 6px #fff8,inset 0 -8px 12px #064a00;font-size:66px;text-shadow:0 4px 4px #064a00;display:flex;align-items:center;justify-content:center;gap:8px;animation:pu 1.4s ease-in-out infinite;overflow:hidden}
+#spin i{font-style:normal;font-size:76px}#spin.busy{animation:none;filter:saturate(.6) brightness(.85)}
+@keyframes pu{50%{box-shadow:0 0 44px #8aff6a,inset 0 4px 6px #fff8,inset 0 -8px 12px #064a00}}
+#winpop{left:340px;top:520px;width:1000px;text-align:center;pointer-events:none;opacity:0}
+#winpop small{display:block;font-size:70px;color:#fff;text-shadow:0 0 20px #ff9a00}#winpop b{font-family:Impact,'Arial Black',sans-serif;font-size:130px;color:#ffe44a;-webkit-text-stroke:4px #8a3a00;text-shadow:0 0 30px #ff9a00}
+#winpop.show{animation:wp 2.2s forwards}@keyframes wp{0%{transform:scale(.2);opacity:0}15%{transform:scale(1.2);opacity:1}25%{transform:scale(1)}85%{opacity:1}100%{opacity:0;transform:scale(1.1)}}
+#modal{position:fixed;inset:0;z-index:100;display:none;place-items:center;background:#000a}#modal.show{display:grid}
+.box{width:min(90vw,440px);max-height:80vh;overflow:auto;padding:20px;font-size:16px;line-height:1.5;background:linear-gradient(#3a1a08,#150802);border:3px solid #ffc21a;border-radius:20px;box-shadow:0 0 24px #ffb300aa}
+.box h2{margin-bottom:10px;color:#ffd23a}.box .x,.mb{display:block;margin:14px auto 0;padding:8px 28px;border-radius:20px;background:linear-gradient(#7dff4a,#14a400);font-weight:800}
+#toast{position:fixed;left:50%;bottom:12%;transform:translate(-50%,20px);opacity:0;z-index:90;background:#000d;border:2px solid #ffd23a;color:#ffe27a;padding:10px 18px;border-radius:30px;font-size:16px;transition:.3s;pointer-events:none;white-space:nowrap}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---- real-betting additions (the design above is unchanged) ---- */
+#winpop small{font-size:64px}
+#winpop.fsi b{font-size:150px}
+.box h2{font-size:22px}.box p{margin:6px 0}.box .note{opacity:.75;font-size:13px}
+.box table{width:100%;border-collapse:collapse;margin:8px 0;font-size:14px}.box td,.box th{padding:5px 6px;border-bottom:1px solid #ffc21a33;text-align:left;vertical-align:middle}
+.box td img{height:34px;width:auto;display:block}.box .win{color:#7dff6a}.box .lose{color:#ff9a8a}
+.mdl{display:block;width:100%;margin:8px 0;padding:11px 14px;border-radius:14px;background:linear-gradient(#4a2a9a,#1a0a50);border:2px solid #b79cff;font-weight:800;font-size:16px;text-align:left}
+.mdl.on{border-color:#7dff6a}.mdl.sec{background:linear-gradient(#3a2a10,#1a1004);border-color:#ffc21a}
+#toast.lose{border-color:#ff7a6a;color:#ffb0a0}
+#toast.win{border-color:#7dff6a;color:#c8ffb8}
+#wallet b{white-space:nowrap;min-width:0;overflow:hidden}
+/* recent winners: real server list, name over amount so long names/amounts never wrap */
+#wl li{height:68px;gap:10px}#wl .av{width:56px;height:56px;font-size:30px}
+.wt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.15}
+.wt b{flex:none;font-size:24px}.wt em{font-style:normal;font-size:23px;color:#ffd23a}
+.wt b,.wt em{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#wl .empty{display:block;height:auto;padding-top:70px;text-align:center;opacity:.7;font-size:24px}
+/* the four plates now show the real paytable at the current bet */
+.jp small{white-space:nowrap}.jp b{white-space:nowrap;max-width:100%}
+.jp.hit{animation:hit .4s infinite alternate}
+#spin.sm{font-size:46px}#spin.sm i{font-size:52px}
+#auto.on{background:linear-gradient(#ff7a1a,#c02a00)}
+#spin{font-size:60px}#spin i{font-size:70px}#spin.sm{font-size:46px}#spin.sm i{font-size:52px}

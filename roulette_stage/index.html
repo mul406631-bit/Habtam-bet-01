@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Tolo Birr – Roulette</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<div id="stage">
+ <div class="glow" style="left:760px;top:0;width:200px;height:100px;background:#ffd890;animation:pulse2 2.6s ease-in-out infinite"></div>
+ <div class="glow" style="left:230px;top:300px;width:200px;height:160px;background:#7a3cff;animation:pulse 2.8s ease-in-out infinite"></div>
+ <div class="glow" style="left:1380px;top:120px;width:260px;height:240px;background:#c04cff;animation:pulse2 3.4s ease-in-out infinite;opacity:.5"></div>
+ <div class="lay" id="sign"></div><div class="lay" id="logo"></div><div class="lay" id="chand"></div>
+ <div class="shine" style="left:900px;top:130px;width:620px;height:180px;clip-path:polygon(6% 20%,95% 10%,100% 80%,10% 100%)"></div>
+ <canvas id="wheel" width="1672" height="941"></canvas>
+
+ <div class="num" id="bal"></div><div class="num" id="players">322</div><div class="num" id="total">0.00</div>
+ <div id="hist"></div>
+ <div id="board"><div id="zpatch"></div><div id="zdiv"></div><div class="zl" style="left:178px;top:603px">0</div><div class="zl" style="left:88px;top:664px">00</div></div>
+ <div id="chips"></div>
+ <div id="wins"></div>
+
+ <div class="hs" id="topup" style="left:1500px;top:20px;width:66px;height:62px;border-radius:30px"></div>
+ <div class="hs" onclick="openModal('menu')" style="left:1584px;top:16px;width:76px;height:76px;border-radius:30px"></div>
+ <div class="hs" id="board-hit" style="left:0;top:555px;width:1480px;height:280px"></div>
+ <div class="hs" data-chip="10" style="left:1565px;top:450px;width:84px;height:76px;border-radius:40px"></div>
+ <div class="hs" data-chip="25" style="left:1565px;top:524px;width:84px;height:76px;border-radius:40px"></div>
+ <div class="hs" data-chip="50" style="left:1565px;top:596px;width:84px;height:72px;border-radius:40px"></div>
+ <div class="hs" data-chip="100" style="left:1565px;top:662px;width:84px;height:72px;border-radius:40px"></div>
+ <div class="hs" data-chip="500" style="left:1565px;top:728px;width:84px;height:72px;border-radius:40px"></div>
+ <div id="sel"></div>
+
+ <div class="hs btn off" id="clear" style="left:304px;top:838px;width:182px;height:92px;background-position:-304px -838px"></div>
+ <div class="hs btn off" id="remove" style="left:500px;top:838px;width:182px;height:92px;background-position:-500px -838px"></div>
+ <div class="hs btn" id="rebet" style="left:706px;top:834px;width:296px;height:100px;background-position:-706px -834px"></div>
+ <div class="hs btn pulse" id="spin" style="left:1396px;top:808px;width:260px;height:132px;background-position:-1396px -808px;border-radius:60px"></div>
+ <div id="msg"></div>
+ <canvas id="fx" width="1672" height="941"></canvas>
+ <div id="modal"><div id="mbody"></div></div>
+</div>
+<script src="game.js"></script></body></html>

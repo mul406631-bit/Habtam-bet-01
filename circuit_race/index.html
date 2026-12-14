@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Mini Circuit Race</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="gl"></canvas>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2a0"/><stop offset=".5" stop-color="#ffc21c"/><stop offset="1" stop-color="#e0760a"/></linearGradient>
+<linearGradient id="silver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#dfe6f7"/><stop offset="1" stop-color="#8f9cc4"/></linearGradient>
+<pattern id="check" width="28" height="28" patternUnits="userSpaceOnUse"><rect width="28" height="28" fill="#f4f4f8"/><path d="M0 0h14v14H0zM14 14h14v14H14z" fill="#14121c"/></pattern>
+</defs></svg>
+<div id="ui">
+<header id="topbar">
+  <div id="brand"><i data-icon="crown"></i><span><b>TOLO</b>BIRR</span></div>
+  <div class="pill" id="who"><i class="face" data-icon="avatar"></i><span><b><span id="pname"></span><u></u></b><small id="pid"></small></span></div>
+  <div class="pill" id="money"><i data-icon="coin"></i><strong id="balance">0.00</strong><button id="addfunds" class="round green" data-panel="wallet" aria-label="Open wallet">+</button></div>
+  <div id="tools">
+    <button class="tool" data-panel="notes" aria-label="Notifications"><i data-icon="bell"></i><em id="unread" hidden></em></button>
+    <button class="tool" id="mute" aria-label="Mute sound"><i></i></button>
+    <button class="tool" data-panel="settings" aria-label="Settings"><i data-icon="gear"></i></button>
+    <button class="tool exit" data-panel="exit" aria-label="Exit"><i data-icon="power"></i></button>
+  </div>
+</header>
+<svg id="logo" viewBox="0 0 560 292" role="img" aria-label="Mini Circuit Race. Bet on the winner">
+<g stroke="#e9ecf8" stroke-width="5" stroke-linecap="round"><path d="M92 150L38 26M150 120L128 12"/></g>
+<path d="M36 22C72 0 92 38 140 22L160 80C116 100 92 62 60 84Z" fill="url(#check)" stroke="#14121c" stroke-width="3"/>
+<path d="M130 10C160 30 190-2 230 12L226 62C192 50 168 76 140 62Z" fill="url(#check)" stroke="#14121c" stroke-width="3"/>
+<circle cx="408" cy="122" r="116" fill="#101226" stroke="#c9d2ee" stroke-width="8"/>
+<circle cx="408" cy="122" r="94" fill="none" stroke="#fff" stroke-width="12" stroke-dasharray="3 17" stroke-dashoffset="0"/>
+<path d="M443 35a94 94 0 0157 118" fill="none" stroke="#ff2b2b" stroke-width="14"/>
+<path d="M408 122L482 78" stroke="#ff3b2f" stroke-width="7" stroke-linecap="round"/>
+<g font-family="'Arial Black','Roboto',Arial,sans-serif" font-weight="900" font-style="italic" text-anchor="middle" paint-order="stroke" stroke="#160a2e" stroke-linejoin="round">
+<text x="262" y="98" font-size="80" textLength="215" lengthAdjust="spacingAndGlyphs" fill="url(#silver)" stroke-width="14">MINI</text>
+<text x="292" y="180" font-size="104" textLength="455" lengthAdjust="spacingAndGlyphs" fill="url(#gold)" stroke-width="16">CIRCUIT</text>
+<text x="322" y="244" font-size="82" textLength="300" lengthAdjust="spacingAndGlyphs" fill="url(#silver)" stroke-width="14">RACE</text></g>
+<rect x="62" y="248" width="448" height="42" rx="8" fill="#12101f" stroke="url(#gold)" stroke-width="4"/>
+<text x="286" y="279" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-style="italic" font-size="31" textLength="400" lengthAdjust="spacingAndGlyphs" fill="url(#gold)">★ Bet on the Winner! ★</text></svg>
+<div id="countdown" class="panel"><b class="star">★</b><span class="watch"></span><div><small>Race Starts In</small><strong id="timer">15</strong></div></div>
+<section id="mapbox" class="panel"><h3>Race Track</h3><canvas id="map" aria-label="Live car positions"></canvas></section>
+<section id="top" class="panel"><h3><i data-icon="trophy"></i>Top Players</h3><ol id="toplist"></ol></section>
+<ol id="standings" class="panel"></ol>
+<div id="ticket" class="panel" hidden></div>
+<div id="cars"></div>
+<div id="betbox" class="panel"><h3>Your Bet</h3><button id="minus" class="round red" aria-label="Lower bet">−</button>
+  <div><strong id="amount">10.00</strong><small>Birr</small></div><button id="plus" class="round green" aria-label="Raise bet">+</button></div>
+<button id="place"><span id="placetext">PLACE BET</span><small id="placesub"></small></button>
+<nav id="menu">
+  <button data-panel="home"><i data-icon="home"></i>Home</button>
+  <button data-panel="bets"><i data-icon="trophy"></i>My Bets</button>
+  <button data-panel="history"><i data-icon="bars"></i>Race History</button>
+  <button data-panel="wallet"><i data-icon="wallet"></i>Wallet</button>
+</nav>
+<svg id="winbig" viewBox="0 0 320 120" aria-hidden="true">
+<path d="M18 40C80 0 130 52 190 22L205 92C150 118 100 76 38 112Z" fill="url(#check)" stroke="#14121c" stroke-width="3"/>
+<path d="M90 44C170 18 230 56 318 24L304 104C230 130 170 94 100 118Z" fill="#c8102e" stroke="#ffc21c" stroke-width="4"/>
+<text x="204" y="91" text-anchor="middle" transform="rotate(-6 204 80)" font-family="'Arial Black',Arial,sans-serif" font-weight="900" font-style="italic" font-size="44" textLength="188" lengthAdjust="spacingAndGlyphs" fill="url(#gold)" stroke="#3a0d00" stroke-width="7" paint-order="stroke">WIN BIG!</text></svg>
+<div id="cams">
+  <button data-view="auto" class="on">Auto</button><button data-view="chase">Chase</button><button data-view="side">Side</button><button data-view="front">Front</button><button data-view="overhead">Top</button>
+</div>
+<div id="message" aria-live="polite"></div>
+<div id="winner" class="panel"></div>
+<div id="result" hidden><button id="rclose" aria-label="Close">×</button><b id="rtitle"></b><strong id="ramount"></strong><span id="rtext"></span></div>
+<div id="toast" role="status"></div>
+<div id="modal" hidden><div class="sheet panel" role="dialog" aria-modal="true" aria-labelledby="mtitle"><header><h2 id="mtitle"></h2><button id="mclose" aria-label="Close">×</button></header><div id="mbody"></div></div></div>
+</div>
+<div id="flash"></div>
+<div id="loading">Loading 3D scene…</div>
+<div id="rotate"><div class="phone"></div><p>ስልክዎን አግድም ያዙሩ<br><small>Rotate your phone to landscape</small></p></div>
+<script src="js/api.js"></script>
+<script src="assets/models.js"></script>
+<script src="js/math.js"></script>
+<script src="js/geometry.js"></script>
+<script src="js/textures.js"></script>
+<script src="js/renderer.js"></script>
+<script src="js/car.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/particles.js"></script>
+<script src="js/race.js"></script>
+<script src="js/director.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/glb.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

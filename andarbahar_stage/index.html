@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Andar Bahar – Live Game</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<div id="stage">
+ <div class="glow" style="left:560px;top:60px;width:150px;height:320px;background:#ffb43a;animation:pulse2 3s ease-in-out infinite"></div>
+ <div class="glow" style="left:1020px;top:80px;width:150px;height:320px;background:#ffb43a;animation:pulse 3.4s ease-in-out infinite"></div>
+ <div class="glow" style="left:0;top:330px;width:400px;height:170px;background:#8a3cff;animation:pulse 2.6s ease-in-out infinite"></div>
+ <div class="glow" style="left:1250px;top:430px;width:420px;height:90px;background:#c24cff;animation:pulse2 2.2s ease-in-out infinite"></div>
+ <div class="lay" id="logo"></div>
+ <div class="fl p" id="fa"></div><div class="fl p" id="fb"></div><div class="fl" id="fh"></div>
+ <div id="bn"><span class="t">Win up to</span><span class="x" id="bnx">—</span><span class="t">Your Bet!</span></div>
+ <div class="shine" style="left:1262px;top:160px;width:400px;height:290px;clip-path:polygon(2% 12%,98% 4%,100% 70%,70% 100%,25% 96%,0 52%)"></div>
+ <div class="shine" style="left:170px;top:10px;width:330px;height:240px"></div>
+
+ <div class="num" id="balv"></div>
+ <div id="dots"></div>
+ <div id="status">Place Your Bet</div>
+ <div class="num" id="bv"></div>
+
+ <div class="zl" id="lA"></div><div class="zl" id="lB"></div>
+ <div class="zone" id="zA"></div><div class="zone" id="zB"></div>
+ <div class="pay" id="pA" style="left:105px;top:592px"></div><div class="pay" id="pB" style="left:1290px;top:592px"></div>
+ <div class="stake" id="sA" style="left:405px;top:742px"></div>
+ <div class="stake" id="sB" style="left:1270px;top:742px"></div>
+
+ <div class="hs" id="topup" style="left:1180px;top:30px;width:56px;height:52px;border-radius:26px"></div>
+ <div class="hs" id="hRank" style="left:1258px;top:12px;width:100px;height:110px"></div>
+ <div class="hs" id="hBon" style="left:1368px;top:12px;width:100px;height:110px"></div>
+ <div class="hs" id="snd" style="left:1478px;top:12px;width:92px;height:110px"></div>
+ <div id="mute">⃠</div>
+ <div class="hs" id="hMenu" style="left:1578px;top:12px;width:88px;height:110px"></div>
+
+ <div id="cards"></div>
+ <div id="msg"></div>
+
+ <div class="hs" id="minus" style="left:26px;top:830px;width:74px;height:70px"></div>
+ <div class="hs" id="plus" style="left:362px;top:830px;width:74px;height:70px"></div>
+ <div class="hs btn" id="bAndar" style="left:474px;top:776px;width:232px;height:152px;background-position:-474px -776px"></div>
+ <div class="hs btn pulse" id="play" style="left:716px;top:772px;width:246px;height:156px;background-position:-716px -772px"></div>
+ <div class="hs btn" id="bBahar" style="left:970px;top:776px;width:242px;height:152px;background-position:-970px -776px"></div>
+ <div class="hs btn" id="clear" style="left:1244px;top:786px;width:204px;height:138px;background-position:-1244px -786px"></div>
+ <div class="hs" id="hInfo" style="left:1464px;top:786px;width:200px;height:138px"></div>
+ <canvas id="fx" width="1672" height="941"></canvas>
+ <div id="modal"><div id="mbody"></div></div>
+</div>
+<script src="game.js"></script></body></html>

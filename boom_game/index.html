@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0b0630">
+<title>Boom</title>
+<link rel="stylesheet" href="style.css?v=20261128">
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="logo"><canvas id="logo" width="110" height="110"></canvas><div class="lt"><b>LUCKY</b><b>BIRR</b></div></div>
+    <div class="bal"><i class="coin">Br</i><span id="bal">0.00</span><button id="add" class="plus" aria-label="Add funds">+</button></div>
+    <nav>
+      <button class="ib" id="rank"><span>🏆</span>Ranking</button>
+      <button class="ib" id="bonus"><span>🎁</span>Bonuses</button>
+      <button class="ib" id="snd"><span id="sndi">🎧</span><em id="sndt">Sound</em></button>
+      <button class="ib burger" id="menu" aria-label="Menu"><span>☰</span></button>
+    </nav>
+    <div class="me"><i id="meav"></i><u></u></div>
+  </header>
+
+  <aside id="side">
+    <div class="tabs"><button class="on" data-t="all">All Bets <em id="onl"></em></button><button data-t="my">My Bets</button></div>
+    <ul id="list"></ul>
+    <button id="ap" class="auto"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M7 4l13 8-13 8z" fill="#fff"/></svg><span id="apt">Auto Play</span></button>
+  </aside>
+
+  <section id="stage">
+    <canvas id="cv"></canvas>
+    <div id="mult">1.00x</div>
+    <div id="sub"></div>
+    <div class="ac"><span id="acl">Auto Cashout 2.00x</span><button id="acs" class="sw" aria-label="Auto cashout"></button></div>
+    <div id="toast"></div>
+  </section>
+
+  <footer id="panel">
+    <div class="bet">
+      <label>Bet Amount</label>
+      <div class="row"><button id="minus" class="sq">−</button><input id="bet" inputmode="decimal" value="10.00"><button id="plus" class="sq">+</button></div>
+    </div>
+    <button id="main" class="main wait"><b id="bt">Place Bet</b><small id="bs">10.00 ETB</small><span class="hand">👆</span></button>
+    <button id="clear" class="clr">Clear</button>
+  </footer>
+</div>
+
+<div id="modal" hidden><div class="card"><h3 id="mt"></h3><div id="mb"></div><button id="mx" class="clr">Close</button></div></div>
+<script src="adapter.js?v=20261128"></script>
+<script src="config.js?v=20261128"></script>
+<script src="game.js?v=20261128"></script>
+</body>
+</html>

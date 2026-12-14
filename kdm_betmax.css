@@ -1,0 +1,55 @@
+/* BETMAX THEME (overlay). Pure restyle: load this LAST. Does not change any game logic. */
+:root { --bm-bg1: #171613; --bm-bg2: #39362f; --bm-card: #33302a; --bm-card2: #3f3c34; --bm-line: #d9a412; --bm-blue: #edb723; --bm-blue2: #d9a412; --bm-gold: #fbbf24; --bm-text: #f8f6f1; --bm-sub: #cfc3a6; }
+html, body { background: radial-gradient(120% 60% at 50% 0%, #d9a412 0%, var(--bm-bg2) 28%, var(--bm-bg1) 70%) fixed !important; color: var(--bm-text); }
+#pages, main#pages { background: transparent !important; }
+/* top bar: BetMax wordmark */
+#topbar { background: linear-gradient(#2a2822, #201f1b) !important; border-bottom: 1px solid var(--bm-line) !important; }
+#topbar .brand-lockup .brand-mark { display: none !important; }
+#topbar .brand-lockup .brand-text { display: flex; align-items: center; gap: 6px; flex-direction: row; }
+#topbar .brand-lockup .brand-name { font: italic 900 24px/1 "Inter", system-ui, sans-serif; letter-spacing: -.01em; color: #fff; text-shadow: 0 0 14px rgba(239,190,57,.55); }
+#topbar .brand-lockup .brand-name::before { content: "\1F451"; font-style: normal; font-size: 22px; margin-right: 6px; filter: drop-shadow(0 0 6px rgba(251,191,36,.7)); }
+#topbar .brand-lockup .brand-name b { color: #efbe39; }
+#topbar .brand-lockup .brand-tagline { display: none !important; }
+#balance-pill { background: var(--bm-card2) !important; border: 1px solid var(--bm-line) !important; border-radius: 14px !important; }
+#top-deposit-btn { background: linear-gradient(#22c55e, #16a34a) !important; color: #04220f !important; border: 0 !important; border-radius: 14px !important; font-weight: 900 !important; box-shadow: 0 0 16px rgba(34,197,94,.35); }
+/* hero */
+#page-lobby .reference-hero.kdm-hero { display: block !important; position: relative; overflow: hidden; border-radius: 22px !important; padding: 20px 18px !important; min-height: 210px; margin: 12px 0 14px !important; border: 1.5px solid var(--bm-line) !important;
+  background: radial-gradient(90% 120% at 85% 20%, rgba(239,190,57,.35), transparent 60%), linear-gradient(135deg, #d9a412 0%, #38352e 55%, #23211c 100%) !important; box-shadow: 0 0 28px rgba(237,183,35,.35); }
+#page-lobby .reference-hero .hero-side, #page-lobby .reference-hero .hero-coins { display: none !important; }
+#page-lobby .reference-hero .hero-main { background: none !important; border: 0 !important; padding: 0 !important; box-shadow: none !important; }
+#page-lobby .reference-hero .hero-copy { text-align: left !important; align-items: flex-start !important; position: relative; z-index: 2; max-width: 62%; }
+.bm-hero-title { font: italic 900 36px/.95 "Inter", system-ui, sans-serif; text-transform: uppercase; letter-spacing: -.01em; color: #fff; text-shadow: 0 3px 0 rgba(0,0,0,.35); }
+.bm-hero-title span { display: block; background: linear-gradient(#fde68a, #f59e0b); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.bm-hero-sub { margin: 8px 0 14px; font: italic 700 15px/1.2 "Inter", system-ui, sans-serif; color: #f2efe8; }
+#page-lobby .reference-hero .hero-cta { background: linear-gradient(#fbbf24, #f59e0b) !important; color: #3b2300 !important; border: 0 !important; border-radius: 12px !important; padding: 11px 22px !important; font-weight: 900 !important; letter-spacing: .04em; text-transform: uppercase; transform: skewX(-6deg); box-shadow: 0 6px 18px rgba(245,158,11,.4); }
+.bm-hero-art { position: absolute; right: 6px; bottom: -8px; font-size: 120px; line-height: 1; filter: drop-shadow(0 10px 18px rgba(0,0,0,.5)); z-index: 1; opacity: .95; }
+.bm-hero-art i { position: absolute; font-style: normal; }
+/* quick tiles (5 across) */
+#page-lobby .quick-cabinet { display: none !important; }
+.bm-quick { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 0 0 16px; }
+.bm-quick button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; height: 78px; padding: 6px 2px; border-radius: 18px; border: 1.5px solid var(--bm-line); background: linear-gradient(#514d43, #38352e); color: #f8f6f1; font-weight: 800; font-size: 12px; box-shadow: inset 0 1px 0 rgba(255,255,255,.08); }
+.bm-quick button .e { font-size: 28px; line-height: 1; filter: drop-shadow(0 3px 4px rgba(0,0,0,.4)); }
+.bm-quick button:active { transform: scale(.96); }
+/* section headings */
+#page-lobby .section-heading-row { margin: 8px 0 10px !important; }
+#page-lobby .section-title { font-weight: 900 !important; font-size: 17px !important; color: #fff !important; display: flex; align-items: center; gap: 8px; }
+#page-lobby .section-title::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #ef4444; box-shadow: 0 0 10px #ef4444; }
+#page-lobby .view-all-btn { color: #efbe39 !important; font-weight: 800 !important; background: none !important; border: 0 !important; }
+/* generic cards / panels */
+#page-lobby #wins-banner, #page-lobby .sports-promo, .card, .panel, #page-wallet .card, #page-profile .card { background: linear-gradient(#444038, #302d27) !important; border: 1.5px solid var(--bm-line) !important; border-radius: 20px !important; box-shadow: 0 0 18px rgba(237,183,35,.18); }
+#page-lobby .sports-promo .sp-title span { color: #efbe39 !important; }
+#page-lobby .sports-promo button, #page-lobby .sports-promo .sp-cta { background: linear-gradient(#efbe39, #e3ab12) !important; border: 0 !important; border-radius: 12px !important; color: #fff !important; font-weight: 900 !important; }
+/* game tiles */
+#game-grid .game-card, #game-grid > * { border-radius: 18px !important; border: 1.5px solid var(--bm-line) !important; overflow: hidden; box-shadow: 0 6px 18px rgba(0,0,0,.35); }
+/* bottom nav */
+body > nav, nav { background: linear-gradient(#2a2822, #201f1b) !important; border-top: 1px solid var(--bm-line) !important; }
+nav button.active, nav button[aria-current="page"] { color: #fff !important; }
+nav button.active svg, nav button[aria-current="page"] svg { filter: drop-shadow(0 0 8px #efbe39); }
+/* wallet quick deposit methods + primary buttons */
+#page-wallet button.primary, #page-wallet .btn-primary, button.primary { background: linear-gradient(#efbe39, #e3ab12) !important; border: 0 !important; color: #fff !important; font-weight: 900 !important; border-radius: 16px !important; box-shadow: 0 0 18px rgba(237,183,35,.45); }
+#topbar .brand-lockup { display: flex !important; align-items: center; }
+#topbar .brand-lockup .brand-text { display: flex !important; visibility: visible !important; opacity: 1 !important; width: auto !important; max-width: none !important; }
+#topbar .brand-lockup .brand-name { display: inline-block !important; }
+.bm-hero-art { font-size: 96px !important; right: 10px !important; bottom: 10px !important; }
+
+.bm-sub #topbar .brand-lockup { display: none !important; }

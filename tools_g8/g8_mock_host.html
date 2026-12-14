@@ -1,0 +1,10 @@
+<!doctype html><html><body style="margin:0;background:#000"><script>
+var table=[{symbol:"eight",kind:"three",label:"Golden 8",multiplier:170},{symbol:"seven",kind:"three",label:"Blue 7",multiplier:85},{symbol:"trophy",kind:"three",label:"Trophy",multiplier:42.5},{symbol:"crown",kind:"three",label:"Crown",multiplier:21.25},{symbol:"gemR",kind:"three",label:"Ruby",multiplier:12.75},{symbol:"gemB",kind:"three",label:"Diamond",multiplier:8.5},{symbol:"ball",kind:"three",label:"Champion Ball",multiplier:5.1},{symbol:"coin",kind:"three",label:"Gold Coin",multiplier:3.4},{symbol:"eight",kind:"two_eights",label:"Golden 8",multiplier:1.27},{symbol:"coin",kind:"two_coins",label:"Gold Coin",multiplier:1.7}];
+var strip="CCBDKRCESTCCBCDKRCCBCCESTCDKRBCC".split("").map(function(c){return {E:"eight",S:"seven",T:"trophy",K:"crown",R:"gemR",D:"gemB",B:"ball",C:"coin"}[c]});
+var bal=123456.5, queue=[], calls=[], exits=[];
+window.__queue=queue; window.__calls=calls; window.__exits=exits;
+window.__g8Host={boot:{playerName:"Abebe",bets:[1,2,5,10,20,50,100,200,500],defaultBet:10,maxBet:500,table:table,strip:strip,rtp:0.85,maxPayout:1000000},
+ balance:function(){return Promise.resolve({balance:bal})},
+ spin:function(bet){calls.push(bet); if(bet>bal) return Promise.reject(new Error("insufficient")); var r=queue.shift()||{line:["crown","eight","trophy"],win:0,wins:[]}; bal=bal-bet+r.win; return new Promise(function(res){setTimeout(function(){res({grid:r.line.map(function(s){return [s]}),wins:r.wins,win:r.win,balance:bal})},300)})},
+ openWallet:function(){exits.push("wallet")}, exit:function(p){exits.push(p||"lobby")}};
+</script><iframe id=f src="../gold888/index.html" style="width:100vw;height:100vh;border:0"></iframe></body></html>

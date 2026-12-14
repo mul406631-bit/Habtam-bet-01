@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Road Hen 2</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#06133f">
+<link rel="stylesheet" href="css/style.css">
+<script>try{if(!window.Telegram&&window.parent&&window.parent.Telegram)window.Telegram=window.parent.Telegram;}catch(e){}</script>
+</head>
+<body>
+<div id="stage">
+  <canvas id="cv"></canvas>
+
+  <!-- top bar -->
+  <header id="top">
+    <button id="brand" class="brand"><img src="assets/img/crown.png" alt=""><span><b>Tolo</b><i>Birr</i></span></button>
+    <nav id="nav">
+      <button data-nav="home" class="on"><img src="assets/img/home.png" alt=""><span>Home</span></button>
+      <button data-nav="games"><img src="assets/img/pad.png" alt=""><span>Games <u>&#9662;</u></span></button>
+      <button data-nav="ranking"><img src="assets/img/trophy.png" alt=""><span>Ranking</span></button>
+    </nav>
+    <button id="logo" class="logo"><img src="assets/img/logo.png" alt="Road Hen 2"></button>
+    <button id="wallet" class="wallet"><img src="assets/img/wallet.png" alt=""><b id="balance">0.00</b><em>ETB</em></button>
+    <button id="avatar" class="avatar"><img src="assets/img/me.png" alt=""><i></i></button>
+    <button id="menu" class="menu" aria-label="Menu"><span></span><span></span><span></span></button>
+  </header>
+
+  <div id="chips" class="chips"><span class="cl">Last:</span></div>
+  <div id="lane" class="lane"><small>Next lane</small><b id="nextM">1.30x</b></div>
+
+  <!-- jackpot -->
+  <button id="jackpot" class="jackpot"><img src="assets/img/crown.png" alt=""><span>Max Win</span><b id="jpVal">0.00</b><em>ETB</em></button>
+
+  <div id="status" class="status"></div>
+  <div id="pop" class="pop"></div>
+
+  <!-- bottom controls -->
+  <footer id="ctl">
+    <div class="bet" id="betPanel">
+      <img class="coinimg" src="assets/img/coins.png" alt="">
+      <span class="lbl">Your Bet</span>
+      <div class="row"><button id="betMinus" class="sq">&minus;</button><button id="betBox" class="box"><b id="betVal">50.00</b></button><button id="betPlus" class="sq">+</button></div>
+    </div>
+    <button id="cashBtn" class="cash"><b id="cashT">Play</b><small id="cashS">Bet 50.00 ETB</small></button>
+    <button id="autoBtn" class="auto"><span class="al"><img src="assets/img/target.png" alt="">Auto Stop</span><span class="av"><b id="autoVal">5.00x</b><u>&#9662;</u></span></button>
+    <button id="stopBtn" class="stop"><i class="sqi"></i><b id="stopT">Stop</b></button>
+  </footer>
+<div id="scrim"></div>
+<aside id="drawer">
+  <h3>Menu</h3>
+  <button data-act="sound"><span>Sound</span><em id="swSound" class="sw"></em></button>
+  <button data-act="haptic"><span>Vibration</span><em id="swHaptic" class="sw"></em></button>
+  <button data-act="auto"><span>Auto Stop</span><em id="autoTag"></em></button>
+  <button data-act="history"><span>Round History</span></button>
+  <button data-act="ranking"><span>Ranking</span></button>
+  <button data-act="rules"><span>How to Play</span></button>
+  <button data-act="fullscreen"><span>Fullscreen</span></button>
+  <button data-act="lobby"><span>Back to Lobby</span></button>
+</aside>
+<div id="modalRoot"></div>
+<div id="toastRoot"></div>
+<div id="rotate"></div>
+
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/live_adapter.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

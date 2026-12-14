@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#2a0a3a">
+<title>Tolo Birr - Royal Crown</title>
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div id="stage">
+<canvas id="c" width="1672" height="941"></canvas>
+<div id="hud">
+ <div id="bal" class="gold"></div>
+ <div id="jg" class="jp gold"></div><div id="jm" class="jp gold"></div><div id="jn" class="jp gold"></div><div id="js" class="jp gold"></div>
+ <div id="wins"></div>
+ <div id="betv" class="gold"></div>
+ <div id="fsb"></div>
+ <button class="hit" id="hPlus" aria-label="Wallet" style="left:1064px;top:18px;width:70px;height:64px"></button>
+ <button class="hit" id="hRank" aria-label="Ranking" style="left:1150px;top:12px;width:128px;height:100px"></button>
+ <button class="hit" id="hBon" aria-label="Bonuses" style="left:1290px;top:12px;width:128px;height:100px"></button>
+ <button class="hit" id="hSnd" aria-label="Sound" style="left:1422px;top:12px;width:114px;height:100px"></button>
+ <button class="hit" id="hMenu" aria-label="Menu" style="left:1550px;top:12px;width:110px;height:100px"></button>
+ <div id="mute"></div>
+ <button class="hit rnd" id="c0" aria-label="Bet 1" style="left:467px;top:799px"></button><button class="hit rnd" id="c1" aria-label="Bet 5" style="left:593px;top:799px"></button><button class="hit rnd" id="c2" aria-label="Bet 10" style="left:716px;top:799px"></button><button class="hit rnd" id="c3" aria-label="Bet 50" style="left:838px;top:799px"></button><button class="hit rnd" id="c4" aria-label="Bet 100" style="left:960px;top:799px"></button>
+ <button class="hit" id="hMinus" aria-label="Bet minus" style="left:24px;top:836px;width:76px;height:68px"></button>
+ <button class="hit" id="hPlusB" aria-label="Bet plus" style="left:354px;top:836px;width:76px;height:68px"></button>
+ <button class="hit" id="hAuto" aria-label="Auto Play" style="left:1090px;top:800px;width:166px;height:116px"></button>
+ <button class="hit" id="hMax" aria-label="Max Bet" style="left:1268px;top:800px;width:166px;height:116px"></button>
+ <button class="hit" id="hSpin" aria-label="Spin" style="left:1440px;top:785px;width:225px;height:140px"></button>
+ <div id="autoov" class="ov">Stop</div><div id="spinov" class="ov">Stop</div>
+</div>
+</div>
+<div id="modal"></div><div id="toast"></div>
+<script src="game.js"></script>
+</body></html>

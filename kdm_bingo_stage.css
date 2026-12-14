@@ -1,0 +1,32 @@
+/* BINGO - full-art stage (used by kdm_bingo_stage.js). Presentation only: the card, the 40 balls, the lines and the payout
+   all come from the server. Fixed 1672x941 stage scaled to the screen; on a portrait phone it is rotated 90deg to fill it.
+   Everything is scoped under #bgs so nothing leaks into the rest of the app. */
+#bgs{position:fixed;inset:0;z-index:9000;display:none;background:#12052a;overflow:hidden;overflow:clip;font-family:'BingoBold','Poppins','Trebuchet MS','Segoe UI',Arial,sans-serif;font-weight:700;color:#fff;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+#bgs.on{display:block}
+#bgs *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+#bgs :where(button){font-family:inherit;font-weight:inherit;color:inherit;border:0;background:none;cursor:pointer}
+#bgs button:disabled{cursor:default}
+#bgs-stage{position:absolute;left:50%;top:50%;width:1672px;height:941px;margin:-470px 0 0 -836px;transform-origin:center}
+#bgs-stage>*{position:absolute}
+#bgs-c{left:0;top:0;width:1672px;height:941px}
+#bgs .hit{background:transparent;z-index:3}
+#bgs .hit:focus-visible{outline:4px solid #fff;outline-offset:-4px}
+#bgs .hud{top:20px;width:52px;height:52px;border-radius:50%;background:radial-gradient(#3a1a7a,#12052a);border:3px solid #f0b040;box-shadow:0 0 12px #000a;display:grid;place-items:center;font-size:26px;line-height:1;z-index:4}
+#bgs .hud:active,#bgs .hit:active{transform:scale(.96)}
+#bgs #bgs-topup{background:radial-gradient(#7dff6a,#14a52a);border-color:#cfffc0;font-size:40px;line-height:44px;padding-bottom:4px}
+#bgs #bgs-back{font-size:42px;line-height:44px;padding-bottom:5px}
+#bgs .hit.round{border-radius:50%}
+#bgs .hit.pill{border-radius:80px}
+#bgs-toast{left:50%;top:128px;transform:translateX(-50%) translateY(-20px);max-width:1100px;padding:14px 34px;border-radius:40px;background:linear-gradient(#1b0a4a,#0b0426);border:4px solid #f0b040;font-size:34px;color:#ffe9a0;text-align:center;opacity:0;pointer-events:none;transition:.25s;z-index:6;box-shadow:0 0 24px #000c}
+#bgs-toast.show{opacity:1;transform:translateX(-50%)}
+#bgs-toast.bad{border-color:#ff6a6a;color:#ffd0d0}
+#bgs-modal{inset:0;background:rgba(8,2,26,.82);display:none;align-items:center;justify-content:center;z-index:8}
+#bgs-modal.show{display:flex}
+#bgs-modal .box{width:1020px;max-height:860px;overflow:auto;padding:34px 44px;border-radius:34px;background:linear-gradient(#1b0a4a,#0b0426);border:5px solid #f0b040;box-shadow:0 0 40px #000;font-size:28px;line-height:1.35}
+#bgs-modal h2{font-size:44px;color:#ffd23f;text-shadow:0 3px 0 #5a2c00;margin-bottom:14px}
+#bgs-modal p{margin:8px 0;font-weight:600;color:#e9defc}
+#bgs-modal .pt{display:grid;grid-template-columns:1fr 1fr;gap:6px 36px;margin:14px 0}
+#bgs-modal .pt div{display:flex;justify-content:space-between;padding:6px 0;border-bottom:2px solid #ffffff22}
+#bgs-modal .pt b{color:#ffd23f}
+#bgs-modal .proof{font-size:21px;word-break:break-all;color:#b9a8e8}
+#bgs-modal .x{display:block;margin:20px auto 0;padding:12px 70px;border-radius:50px;background:linear-gradient(#37e04a,#0f8a24);border:3px solid #cfffc0;font-size:32px}

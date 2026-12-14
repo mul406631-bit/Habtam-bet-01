@@ -1,0 +1,17 @@
+<!doctype html><html><body style="margin:0;background:#000"><script>
+var T={pay:{a:{"3":0.17,"4":0.5,"5":1.4},b:{"3":0.34,"4":0.85,"5":2.6},c:{"3":0.5,"4":1.7,"5":5.1},d:{"3":0.85,"4":3.4,"5":10.2},e:{"3":1.7,"4":8.5,"5":34}},scatter:{"3":3.4,"4":17,"5":85},free_spins:8,fs_mult:2};
+var LINES=[[1,1,1,1,1],[0,0,0,0,0],[2,2,2,2,2],[0,1,2,1,0],[2,1,0,1,2],[0,0,1,2,2],[2,2,1,0,0],[1,0,0,0,1],[1,2,2,2,1],[0,1,1,1,0]];
+var bal=1000, queue=[], calls=[], exits=[];
+window.__queue=queue; window.__calls=calls; window.__exits=exits;
+var G=function(){return [["emerald","ruby","temple"],["orb","zeus","emerald"],["temple","orb","ruby"],["emerald","emerald","zeus"],["ruby","orb","temple"]]};
+window.__olHost={boot:{bets:[1,2,5,10,20,50,100],chips:[1,5,10,50,100],defaultBet:10,maxBet:100,table:T,lines:LINES},
+ balance:function(){return Promise.resolve({balance:bal})},
+ spin:function(bet){calls.push(bet); if(bet>bal) return Promise.reject(new Error("insufficient")); var r=queue.shift()||{grid:G(),win:0,wins:[],freeSpins:[],scatters:0};
+  if(r.error) return Promise.reject(new Error(r.error));
+  bal=bal-bet+r.win; return new Promise(function(res){setTimeout(function(){r.balance=bal;res(r)},150)})},
+ recent:function(){return Promise.resolve([{name:"Abebe",amount:1200},{name:"Selam",amount:640.5},{name:"Dawit",amount:300}])},
+ openWallet:function(){exits.push("wallet")}, exit:function(p){exits.push(p||"lobby")}};
+</script><iframe id="f" style="width:100vw;height:100vh;border:0"></iframe>
+<script>
+fetch("../olympus/index.html").then(function(r){return r.text()}).then(function(h){h=h.replace("<head>",'<head><base href="'+new URL("../olympus/",location.href).href+'">');document.getElementById("f").srcdoc=h});
+</script></body></html>

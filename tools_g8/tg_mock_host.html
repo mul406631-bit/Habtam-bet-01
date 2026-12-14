@@ -1,0 +1,15 @@
+<!doctype html><html><body style="margin:0;background:#000"><script>
+var T={pay:{a:{3:2,4:6,5:16},b:{3:4,4:10,5:30},c:{3:6,4:20,5:60},d:{3:10,4:40,5:120},e:{3:20,4:100,5:400}},scatter:{3:4,4:20,5:100},free_spins:8,fs_mult:2};
+var bal=1000, queue=[], calls=[], exits=[];
+window.__queue=queue; window.__calls=calls; window.__exits=exits;
+window.__tgHost={boot:{bets:[1,2,5,10,20,50,100,200,500,1000],chips:[1,5,10,50,100],defaultBet:10,maxBet:1000,table:T,lines:[[1,1,1,1,1],[0,0,0,0,0],[2,2,2,2,2],[0,1,2,1,0],[2,1,0,1,2],[0,0,1,2,2],[2,2,1,0,0],[1,0,0,0,1],[1,2,2,2,1],[0,1,1,1,0]]},
+ balance:function(){return Promise.resolve({balance:bal})},
+ spin:function(bet){calls.push(bet); if(bet>bal) return Promise.reject(new Error("insufficient")); var r=queue.shift()||{grid:[["cherry","grapes","bell"],["bar","cherry","grapes"],["bell","bar","cherry"],["grapes","bell","bar"],["cherry","grapes","bell"]],win:0,wins:[],freeSpins:[],scatters:0};
+  if(r.error) return Promise.reject(new Error(r.error));
+  bal=Math.round((bal-bet+r.win)*100)/100; return new Promise(function(res){setTimeout(function(){r.balance=bal;res(r)},150)})},
+ recent:function(){return Promise.resolve([{name:"Selam",amount:250},{name:"Abebe",amount:120.5}])},
+ openWallet:function(){exits.push("wallet")}, exit:function(p){exits.push(p||"lobby")}};
+</script><iframe id="f" style="width:100vw;height:100vh;border:0"></iframe>
+<script>
+fetch("../triplegold_slot/index.html").then(function(r){return r.text()}).then(function(h){h=h.replace("<head>",'<head><base href="'+new URL("../triplegold_slot/",location.href).href+'">');document.getElementById("f").srcdoc=h});
+</script></body></html>

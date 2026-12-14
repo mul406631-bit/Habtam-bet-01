@@ -1,0 +1,246 @@
+/* Tolo Birr design: black + gold. Loaded last. Visual only. */
+:root{--tl-card:#0b0b0b;--tl-line:#2a2a2a;--tl-gold:#e6b422}
+html body:not(#_a):not(#_b):not(#_c){background:#000!important;color:#fff;font-family:"Jost","Noto Sans Ethiopic",system-ui,sans-serif!important}
+html body:not(#_a):not(#_b):not(#_c) #pages,html body #content,html body :is(#page-lobby,#page-wallet,#page-profile,#page-invite,#page-marketplace,#page-sports,#page-leaderboard,#page-terms,#page-privacy,#page-admin){background:#000!important}
+html body:not(#_a):not(#_b):not(#_c) #topbar,html body #bottom-nav,html body #side-nav{background:#0a0a0a!important;border-color:#1a1a1a!important;box-shadow:none!important}
+html body:not(#_a):not(#_b):not(#_c) .brand-mark,html body .brand-tagline{display:none!important}
+html body:not(#_a):not(#_b):not(#_c) .brand-name{font-style:normal!important;font-size:24px;font-weight:800!important}
+html body:not(#_a):not(#_b):not(#_c) .brand-name b{background:#d9302a!important;font-size:13px;padding:2px 5px;border-radius:3px;margin-left:3px;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body:not(#_a):not(#_b):not(#_c) #balance-pill{background:#000!important;border:1px solid var(--tl-line)!important;border-radius:4px!important}
+html body:not(#_a):not(#_b):not(#_c) #top-deposit-btn,html body .hero-cta,html body .sp-cta,html body .primary-btn,html body .btn-primary{background:var(--tl-gold)!important;color:#111!important;border:0!important;border-radius:4px!important;box-shadow:none!important}
+html body:not(#_a):not(#_b):not(#_c) .kdm-hero{display:block!important;margin:14px}
+html body:not(#_a):not(#_b):not(#_c) .hero-main{min-height:170px;border-radius:6px!important;border:0!important;background:radial-gradient(circle at 75% 30%,#ffd45a,#c0701a 45%,#3a1d05)!important}
+html body:not(#_a):not(#_b):not(#_c) .hero-side,html body .kb-promos{display:none!important}
+html body:not(#_a):not(#_b):not(#_c) .quick-cabinet{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:10px;padding:0 14px}
+html body:not(#_a):not(#_b):not(#_c) .quick-cabinet .quick-cabinet-btn:nth-child(n+5){display:none!important}
+html body:not(#_a):not(#_b):not(#_c) .quick-cabinet .quick-cabinet-btn{height:92px;background:#050505!important;border:1px solid var(--tl-line)!important;border-radius:2px!important;box-shadow:none!important}
+html body:not(#_a):not(#_b):not(#_c) .cabinet-tabs{background:#000!important;border-top:1px solid #1a1a1a}
+html body:not(#_a):not(#_b):not(#_c) .cabinet-tab{background:none!important;border:0!important;border-radius:0!important;color:#cfcfcf!important}
+html body:not(#_a):not(#_b):not(#_c) .cabinet-tab.active{background:var(--tl-gold)!important;color:#111!important}
+html body:not(#_a):not(#_b):not(#_c) .search-wrap,html body input,html body select,html body textarea{background:#000!important;border:1px solid var(--tl-line)!important;border-radius:2px!important;color:#fff!important}
+html body:not(#_a):not(#_b):not(#_c) .search-wrap input{border:0!important}
+html body:not(#_a):not(#_b):not(#_c) #game-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px 10px;padding:0 14px}
+html body:not(#_a):not(#_b):not(#_c) #game-grid .game-card{background:none!important;border:0!important;box-shadow:none!important;min-height:0!important;height:auto!important;aspect-ratio:auto!important}
+html body:not(#_a):not(#_b):not(#_c) #game-grid .game-thumb{position:relative;aspect-ratio:16/9;height:auto!important;border-radius:8px;overflow:hidden}
+html body:not(#_a):not(#_b):not(#_c) #game-grid .tl-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:5}
+html body:not(#_a):not(#_b):not(#_c) #game-grid .game-card.tl::before,html body #game-grid .game-card.tl::after{display:none!important}
+html body:not(#_a):not(#_b):not(#_c) #game-grid .game-name{position:static!important;display:block!important;background:none!important;text-align:center;font-size:13px;font-weight:600;padding:6px 0 0;color:#fff!important}
+html body:not(#_a):not(#_b):not(#_c) :is(#page-wallet,#page-profile,#page-invite,#page-marketplace,#page-sports,#page-leaderboard,#page-terms,#page-privacy,#page-admin) :is([class*="card"],[class*="box"],[class*="panel"]){background:var(--tl-card)!important;border-color:var(--tl-line)!important;box-shadow:none!important}
+html body:not(#_a):not(#_b):not(#_c) #bottom-nav{display:grid!important;grid-template-columns:repeat(6,1fr)!important;padding:0 0 env(safe-area-inset-bottom,0px)!important}
+html body:not(#_a):not(#_b):not(#_c) #bottom-nav [data-page="wallet"]{display:none!important}
+html body:not(#_a):not(#_b):not(#_c) #bottom-nav button{background:none!important;border:0!important;border-radius:0!important;color:#bbb!important;font-size:11px!important;padding:8px 0!important;margin:0!important;transform:none!important;min-width:0}
+html body:not(#_a):not(#_b):not(#_c) #bottom-nav button *{color:inherit!important;background:none!important;box-shadow:none!important}
+html body:not(#_a):not(#_b):not(#_c) #bottom-nav button.active{color:var(--tl-gold)!important}
+html body:not(#_a):not(#_b):not(#_c) #bottom-nav button.active:is([data-tl="all"],[data-page="sports"]){background:var(--tl-gold)!important;color:#111!important}
+html body:not(#_a):not(#_b):not(#_c) .brand-text .brand-tagline{display:none!important}
+html body:not(#_a):not(#_b):not(#_c) #bottom-nav .nav-icon{position:static!important;width:auto!important;height:24px!important;border:0!important;margin:0!important;border-radius:0!important;animation:none!important}
+html body:not(#_a):not(#_b):not(#_c) #bottom-nav button::before,html body:not(#_a):not(#_b):not(#_c) #bottom-nav button::after{display:none!important}
+html body:not(#_a):not(#_b):not(#_c) #bottom-nav{border-radius:0!important}
+html body:not(#_a):not(#_b):not(#_c) #pg-support-fab{width:56px!important;height:56px!important;min-width:0!important;padding:0!important;border-radius:50%!important;display:grid;place-items:center}
+html body:not(#_a):not(#_b):not(#_c) .cabinet-tab{box-shadow:none!important}
+html body:not(#_a):not(#_b):not(#_c) #game-grid .game-thumb{width:100%!important;margin:0!important}
+html body:not(#_a):not(#_b):not(#_c) #game-grid .game-card{width:auto!important;padding:0!important;margin:0!important;overflow:visible!important;display:block!important}
+html body:not(#_a):not(#_b):not(#_c) #game-grid .game-card.tl .game-thumb>:not(.tl-art){display:none!important}
+html body:not(#_a):not(#_b):not(#_c) #game-grid .game-card.tl .game-thumb{display:block!important;position:relative!important;aspect-ratio:16/9;height:auto!important;opacity:1!important}
+html body:not(#_a):not(#_b):not(#_c) #game-grid .game-card.tl .kn-play{display:none!important}
+html body:not(#_a):not(#_b):not(#_c) #game-grid .game-card.tl .game-name{display:block!important;opacity:1!important;visibility:visible!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%!important;height:auto!important;clip:auto!important;font-size:13px!important}
+html body:not(#_a):not(#_b):not(#_c) #game-grid .game-card.tl .game-thumb{aspect-ratio:auto!important;height:0!important;min-height:0!important;max-height:none!important;padding:56.25% 0 0!important;flex:none!important;inset:auto!important}
+/* sports in Tolo colours */
+html body:not(#_a):not(#_b):not(#_c) :is(.sp2-card,.sp2-slip){background:#0b0b0b!important;border-color:#2a2a2a!important;border-radius:6px!important}
+html body:not(#_a):not(#_b):not(#_c) :is(.sp2-opt,.sp2-tabs button,.sp2-ch button){background:#050505!important;border-color:#2a2a2a!important;color:#fff!important;border-radius:4px!important}
+html body:not(#_a):not(#_b):not(#_c) :is(.sp2-opt.on,.sp2-tabs button.on,.sp2-place){background:#e6b422!important;color:#111!important}
+html body:not(#_a):not(#_b):not(#_c) .admin-tabs{flex-wrap:wrap}
+html body:not(#_a):not(#_b):not(#_c).tl-game :is(#bottom-nav,#pg-support-fab){display:none!important}
+html body:not(#_a):not(#_b):not(#_c).tl-full #pages .page.active>*{display:none!important}
+html body:not(#_a):not(#_b):not(#_c).tl-full #pages .page.active::after{content:"ጨዋታው እየተከፈተ ነው…";display:block;text-align:center;padding:35vh 16px;color:#e6b422;font-weight:600}
+html body:not(#_a):not(#_b):not(#_c) #wins-track-inner .win-chip.tl-win .win-thumb{width:100%!important;height:auto!important;aspect-ratio:16/9;background-size:cover!important;background-position:center!important;border-radius:6px!important}
+html body:not(#_a):not(#_b):not(#_c) #wins-track-inner .win-chip.tl-win .win-thumb::before,html body:not(#_a):not(#_b):not(#_c) #wins-track-inner .win-chip.tl-win .win-thumb::after{display:none!important}
+/* wins strip keeps moving sideways */
+html body:not(#_a):not(#_b):not(#_c) #wins-track-inner{animation-name:scroll-left!important;animation-timing-function:linear!important;animation-iteration-count:infinite!important;animation-play-state:running!important}
+html body:not(#_a):not(#_b):not(#_c) .kn-slide.win .kn-thumb{aspect-ratio:16/9;height:auto!important;background-size:cover!important;background-position:center!important}
+/* landscape games open straight away on an upright phone: the frame itself is turned, no "turn your phone" screen */
+@media (orientation:portrait){
+  html body :is(#dr-overlay,#hz-overlay,#ud-overlay,#mcr-overlay,#rg-overlay)>iframe{position:absolute!important;top:0!important;left:100vw!important;width:100vh!important;width:100dvh!important;height:100vw!important;max-width:none!important;transform-origin:0 0!important;transform:rotate(90deg)!important}
+}
+/* admin game report */
+html body:not(#_a):not(#_b):not(#_c) .rp-card{background:#0b0b0b;border:1px solid #2a2a2a;border-radius:6px;padding:10px 12px;margin:8px 0;font-size:13px;line-height:1.5}
+html body:not(#_a):not(#_b):not(#_c) .rp-card.low{border-color:#8a5a00}
+html body:not(#_a):not(#_b):not(#_c) .rp-card.ok{border-color:#1f6b3a}
+html body:not(#_a):not(#_b):not(#_c) .rp-h{display:flex;justify-content:space-between;margin-bottom:4px}
+html body:not(#_a):not(#_b):not(#_c) .rp-days{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+html body:not(#_a):not(#_b):not(#_c) .rp-days button{background:#050505;border:1px solid #2a2a2a;color:#fff;border-radius:4px;padding:6px 10px}
+html body:not(#_a):not(#_b):not(#_c) .rp-days button.active{background:#e6b422;color:#111}
+
+/* ===================== TOLO HOME (matches the reference screenshots) ===================== */
+/* header: ☰  Tolo[Birr]  | balance | Deposit | bell */
+html body:not(#_a):not(#_b):not(#_c) #topbar{display:flex!important;align-items:center;gap:8px;padding:10px 12px!important;height:auto!important;background:#0a0a0a!important;border-bottom:1px solid #1a1a1a!important}
+html body:not(#_a):not(#_b):not(#_c) #topbar .brand-mark,html body:not(#_a):not(#_b):not(#_c) #topbar .brand-tagline,html body:not(#_a):not(#_b):not(#_c) #top-profile-btn,html body:not(#_a):not(#_b):not(#_c) #greeting{display:none!important}
+html body:not(#_a):not(#_b):not(#_c) #kdm-menu-btn{order:0!important;margin:0!important;color:#fff!important;background:none!important;border:0!important}
+html body:not(#_a):not(#_b):not(#_c) #kdm-back{order:1!important;color:#fff!important;background:none!important;border:0!important}
+html body:not(#_a):not(#_b):not(#_c) #brand-lockup{order:2!important;min-width:0}
+html body:not(#_a):not(#_b):not(#_c) #kdm-page-title{order:2!important;font-size:24px!important;font-weight:800!important;color:#fff!important;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body:not(#_a):not(#_b):not(#_c) #topbar .top-actions{order:3!important;margin-left:auto!important;display:flex!important;align-items:center;gap:8px!important}
+html body:not(#_a):not(#_b):not(#_c) #balance-pill{background:#000!important;border:1px solid #2a2a2a!important;border-radius:4px!important;padding:4px 8px!important;display:flex!important;align-items:center;gap:6px;font-size:15px!important;color:#fff!important;box-shadow:none!important}
+html body:not(#_a):not(#_b):not(#_c) #coin-icon{width:16px!important;height:16px!important;border-radius:50%!important;background:#e6b422!important}
+html body:not(#_a):not(#_b):not(#_c) #top-deposit-btn{font-size:15px!important;line-height:1!important;width:auto!important;min-width:0!important;height:auto!important;padding:10px 14px!important;border-radius:4px!important;background:#e6b422!important;color:#111!important;font-weight:700!important;border:0!important;box-shadow:none!important;text-indent:0!important}
+html body:not(#_a):not(#_b):not(#_c) #top-deposit-btn::before,html body:not(#_a):not(#_b):not(#_c) #top-deposit-btn::after{display:none!important}
+html body:not(#_a):not(#_b):not(#_c) #top-notification-btn{color:#e6b422!important;background:none!important;border:0!important;position:relative}
+html body:not(#_a):not(#_b):not(#_c) #top-notification-btn .notif-dot{background:#ef4444!important}
+html body:not(#_a):not(#_b):not(#_c) #brand-lockup.kdm-hide-sm{display:none!important}
+/* home layout: classic Tolo sections only, in the reference order */
+html body:not(#_a):not(#_b):not(#_c) #page-lobby.active{display:flex!important;flex-direction:column;background:#000!important}
+html body:not(#_a):not(#_b):not(#_c) #page-lobby .kn-hero,html body:not(#_a):not(#_b):not(#_c) #page-lobby .kn-pills,html body:not(#_a):not(#_b):not(#_c) #page-lobby .bp-hero,html body:not(#_a):not(#_b):not(#_c) #page-lobby .bp-toggle,html body:not(#_a):not(#_b):not(#_c) #page-lobby .bp-sports,html body:not(#_a):not(#_b):not(#_c) #page-lobby .steps-card,html body:not(#_a):not(#_b):not(#_c) #page-lobby .kb-promos,html body:not(#_a):not(#_b):not(#_c) #page-lobby #category-chips,html body:not(#_a):not(#_b):not(#_c) #page-lobby .view-all-btn,html body:not(#_a):not(#_b):not(#_c) #page-lobby .hero-side{display:none!important}
+html body:not(#_a):not(#_b):not(#_c) #page-lobby .reference-hero{display:block!important;order:1;margin:12px!important}
+html body:not(#_a):not(#_b):not(#_c) #page-lobby #wins-banner{display:block!important;order:2}
+html body:not(#_a):not(#_b):not(#_c) #page-lobby .quick-cabinet{display:grid!important;order:3}
+html body:not(#_a):not(#_b):not(#_c) #page-lobby .sports-promo{display:flex!important;order:4}
+html body:not(#_a):not(#_b):not(#_c) #page-lobby .cabinet-tabs{display:flex!important;order:5}
+html body:not(#_a):not(#_b):not(#_c) #page-lobby .search-wrap{display:flex!important;order:6}
+html body:not(#_a):not(#_b):not(#_c) #page-lobby .section-heading-row{display:flex!important;order:7}
+html body:not(#_a):not(#_b):not(#_c) #page-lobby #game-grid{order:8}
+html body:not(#_a):not(#_b):not(#_c) #page-lobby #rewards-lobby{order:9}
+html body:not(#_a):not(#_b):not(#_c) #page-lobby .hero-main{display:flex!important;flex-direction:column;justify-content:center;min-height:178px;padding:18px!important;border:0!important;border-radius:6px!important;position:relative;overflow:hidden;background:linear-gradient(115deg,#9a5a17 0%,#d9a032 58%,#b8741a 100%)!important;box-shadow:none!important}
+html body:not(#_a):not(#_b):not(#_c) #page-lobby .hero-copy{position:relative;z-index:2;max-width:78%}
+html body:not(#_a):not(#_b):not(#_c) #page-lobby .reference-hero-title{font-size:31px!important;line-height:1.05!important;font-weight:800!important;color:#fff!important;text-shadow:none!important;letter-spacing:0!important}
+html body:not(#_a):not(#_b):not(#_c) #page-lobby .reference-hero-sub{font-size:17px!important;color:#fff!important;margin:8px 0 14px!important;max-width:75%}
+html body:not(#_a):not(#_b):not(#_c) #page-lobby .hero-cta{align-self:flex-start;background:#e6b422!important;color:#111!important;border:0!important;border-radius:3px!important;padding:12px 18px!important;font-size:17px!important;font-weight:700!important;box-shadow:none!important}
+html body:not(#_a):not(#_b):not(#_c) #page-lobby .hero-coins{position:absolute;right:10px;top:14px;z-index:1;display:block!important;width:150px;height:110px}
+html body:not(#_a):not(#_b):not(#_c) #page-lobby .hero-coins span{position:absolute;left:0;top:0;font-size:72px;line-height:1}
+html body:not(#_a):not(#_b):not(#_c) #page-lobby .hero-coins i{display:none!important}
+html body:not(#_a):not(#_b):not(#_c) #page-lobby .hero-main::after{content:"1";position:absolute;right:12px;top:14px;width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe07a,#e6a91c 60%,#a8730e);border:5px solid #f3c54a;color:#8a5a0a;font-size:56px;font-weight:800;display:grid;place-items:center;line-height:1}
+/* recent big wins */
+html body:not(#_a):not(#_b):not(#_c) #wins-banner{margin:0 12px 12px!important;border:1px solid #222!important;border-radius:8px!important;background:#0a0a0a!important;padding:10px 10px 8px!important;box-shadow:none!important}
+html body:not(#_a):not(#_b):not(#_c) #wins-banner .wins-heading{display:flex!important;align-items:center;justify-content:space-between;color:#fff!important;font-size:18px!important;font-weight:800!important;margin-bottom:8px}
+html body:not(#_a):not(#_b):not(#_c) #wins-banner .wins-heading b{font-size:18px!important}
+html body:not(#_a):not(#_b):not(#_c) #wins-banner .wins-heading .live{color:#22c55e!important;font-weight:600;font-size:16px}
+html body:not(#_a):not(#_b):not(#_c) #wins-track-inner .win-chip{width:90px!important;flex:0 0 90px!important;background:none!important;border:0!important;padding:0!important;text-align:left;display:flex!important;flex-direction:column;gap:2px;box-shadow:none!important}
+html body:not(#_a):not(#_b):not(#_c) #wins-track-inner .win-chip .win-thumb{order:1;width:90px!important;height:50px!important;aspect-ratio:auto!important;border-radius:5px!important;background-size:cover!important;background-position:center!important}
+html body:not(#_a):not(#_b):not(#_c) #wins-track-inner .win-chip .win-amt-row{order:2;color:#e6b422!important;font-weight:800;font-size:15px}
+html body:not(#_a):not(#_b):not(#_c) #wins-track-inner .win-chip .win-amt-row .amt{color:#e6b422!important;font-size:15px!important}
+html body:not(#_a):not(#_b):not(#_c) #wins-track-inner .win-chip .win-game{order:3;color:#9a9a9a!important;font-size:13px!important;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body:not(#_a):not(#_b):not(#_c) #wins-track-inner .win-chip .win-chip-title,html body:not(#_a):not(#_b):not(#_c) #wins-track-inner .win-chip .win-x{display:none!important}
+/* quick tiles */
+html body:not(#_a):not(#_b):not(#_c) #page-lobby .quick-cabinet{grid-template-columns:repeat(4,1fr)!important;gap:8px!important;padding:0 12px!important;margin:0 0 12px!important;overflow:visible!important}
+html body:not(#_a):not(#_b):not(#_c) #page-lobby .quick-cabinet .quick-cabinet-btn:nth-child(n+5){display:none!important}
+html body:not(#_a):not(#_b):not(#_c) #page-lobby .quick-cabinet .quick-cabinet-btn{height:80px!important;min-height:0!important;display:flex!important;flex-direction:column!important;align-items:center;justify-content:center;gap:6px;background:#050505!important;border:1px solid #2a2a2a!important;border-radius:2px!important;box-shadow:none!important;color:#fff!important;font-size:13px!important;font-weight:700!important;position:relative}
+html body:not(#_a):not(#_b):not(#_c) #page-lobby .quick-cabinet .tl-emoji{font-size:28px;line-height:1}
+html body:not(#_a):not(#_b):not(#_c) #page-lobby .quick-cabinet .quick-cabinet-btn b{font-size:13px!important;font-weight:700!important;color:#fff!important}
+html body:not(#_a):not(#_b):not(#_c) .quick-new::after,html body:not(#_a):not(#_b):not(#_c) .quick-cabinet .quick-new .new,html body:not(#_a):not(#_b):not(#_c) .quick-cabinet .nw{background:#e23b32!important;color:#fff!important}
+/* bet on sports */
+html body:not(#_a):not(#_b):not(#_c) #page-lobby .sports-promo{margin:0 12px 12px!important;padding:16px!important;min-height:140px;border-radius:6px!important;background:linear-gradient(135deg,#0d3a22,#072a19)!important;border:1px solid #1a3a28!important;position:relative;overflow:hidden;box-shadow:none!important}
+html body:not(#_a):not(#_b):not(#_c) #page-lobby .sp-title{font-size:30px!important;line-height:1.02!important;font-weight:800!important;color:#fff!important}
+html body:not(#_a):not(#_b):not(#_c) #page-lobby .sp-title *{color:inherit}
+html body:not(#_a):not(#_b):not(#_c) #page-lobby .sp-sub{color:#b7c5bc!important;font-size:15px!important;margin:6px 0 10px!important}
+html body:not(#_a):not(#_b):not(#_c) #page-lobby .sp-cta{background:#e6b422!important;color:#111!important;border:0!important;border-radius:3px!important;padding:11px 18px!important;font-weight:700!important;font-size:16px!important;box-shadow:none!important}
+html body:not(#_a):not(#_b):not(#_c) #page-lobby .sp-art{position:absolute;right:14px;top:50%;transform:translateY(-35%);width:100px;height:100px}
+html body:not(#_a):not(#_b):not(#_c) #page-lobby .sp-art::after{content:"⚽";font-size:92px;line-height:1;display:block}
+/* tabs + search + heading */
+html body:not(#_a):not(#_b):not(#_c) #page-lobby .cabinet-tabs{overflow-x:auto;gap:0!important;padding:0!important;margin:0 0 12px!important;border-top:1px solid #1a1a1a;border-bottom:1px solid #1a1a1a;background:#000!important;scrollbar-width:none}
+html body:not(#_a):not(#_b):not(#_c) #page-lobby .cabinet-tabs::-webkit-scrollbar{display:none}
+html body:not(#_a):not(#_b):not(#_c) #page-lobby .cabinet-tab{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:11px 16px!important;border:0!important;border-radius:0!important;background:none!important;color:#cfcfcf!important;font-size:17px!important;font-weight:600!important;box-shadow:none!important;white-space:nowrap}
+html body:not(#_a):not(#_b):not(#_c) #page-lobby .cabinet-tab.active{background:#e6b422!important;color:#111!important}
+html body:not(#_a):not(#_b):not(#_c) #page-lobby .search-wrap{margin:0 12px 6px!important;height:52px;align-items:center;gap:10px;padding:0 12px!important;border:1px solid #2a2a2a!important;border-radius:4px!important;background:#050505!important}
+html body:not(#_a):not(#_b):not(#_c) #page-lobby .search-wrap input{flex:1;font-size:17px!important;border:0!important;background:none!important;color:#fff!important;outline:0}
+html body:not(#_a):not(#_b):not(#_c) #page-lobby .section-heading-row{padding:14px 12px 6px!important;align-items:center}
+html body:not(#_a):not(#_b):not(#_c) #page-lobby .section-title,html body:not(#_a):not(#_b):not(#_c) #page-lobby #lobby-section-title{font-size:26px!important;font-weight:800!important;color:#fff!important}
+/* game cards: name under the cover, badge top-left */
+html body:not(#_a):not(#_b):not(#_c) #game-grid{gap:14px 10px!important;padding:0 12px 14px!important}
+html body:not(#_a):not(#_b):not(#_c) #game-grid .game-card .game-name{font-size:17px!important;font-weight:700!important;color:#fff!important;padding-top:8px!important}
+html body:not(#_a):not(#_b):not(#_c) #game-grid .game-card .game-thumb .game-tag,html body:not(#_a):not(#_b):not(#_c) #game-grid .game-card .game-badge,html body:not(#_a):not(#_b):not(#_c) #game-grid .game-card .badge{left:8px!important;right:auto!important;top:8px!important;z-index:6;border-radius:4px!important;font-weight:800!important}
+/* bottom nav: Sports | Promotions | Home | Invite | Profile */
+html body:not(#_a):not(#_b):not(#_c) #bottom-nav{display:grid!important;grid-template-columns:repeat(5,1fr)!important;background:#0a0a0a!important;border-top:1px solid #1a1a1a!important;padding:0 0 env(safe-area-inset-bottom,0px)!important;border-radius:0!important;gap:0!important}
+html body:not(#_a):not(#_b):not(#_c) #bottom-nav button{display:flex!important;flex-direction:column!important;align-items:center;gap:3px;padding:9px 0 8px!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:#bbb!important;font-size:14px!important;font-weight:600!important;transform:none!important;margin:0!important}
+html body:not(#_a):not(#_b):not(#_c) #bottom-nav button .nav-icon{width:auto!important;height:auto!important;font-size:26px!important;line-height:1.1;background:none!important;border:0!important;border-radius:0!important;animation:none!important;margin:0!important;position:static!important}
+html body:not(#_a):not(#_b):not(#_c) #bottom-nav button.kdm-on,html body:not(#_a):not(#_b):not(#_c) #bottom-nav button.active{color:#e6b422!important;background:none!important}
+html body:not(#_a):not(#_b):not(#_c) #bottom-nav button::before,html body:not(#_a):not(#_b):not(#_c) #bottom-nav button::after{display:none!important}
+/* drawer */
+html body:not(#_a):not(#_b):not(#_c) #side-nav{background:#0a0a0a!important}
+html body:not(#_a):not(#_b):not(#_c) #side-nav nav button{display:flex!important;align-items:center;gap:14px;padding:15px 18px!important;font-size:20px!important;font-weight:500;color:#fff!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;width:100%;text-align:left}
+html body:not(#_a):not(#_b):not(#_c) #side-nav nav button .tl-emoji{font-size:26px;width:34px;text-align:center}
+html body:not(#_a):not(#_b):not(#_c) #side-nav nav button.kdm-on{color:#e6b422!important}
+/* promotions page */
+html body:not(#_a):not(#_b):not(#_c) #page-promotions{background:#000!important;padding:14px 12px 24px}
+html body:not(#_a):not(#_b):not(#_c) #page-promotions .page-title{display:none}
+html body:not(#_a):not(#_b):not(#_c) .pm-card{border:1px solid #2a2a2a;border-radius:6px;background:#0a0a0a;padding:16px;margin-bottom:14px}
+html body:not(#_a):not(#_b):not(#_c) .pm-ic{font-size:42px;line-height:1.1}
+html body:not(#_a):not(#_b):not(#_c) .pm-card h4{margin:8px 0 6px;font-size:22px;font-weight:800;color:#fff}
+html body:not(#_a):not(#_b):not(#_c) .pm-card p{margin:0 0 14px;color:#cfcfcf;font-size:17px;line-height:1.35}
+html body:not(#_a):not(#_b):not(#_c) .pm-btn{background:#e6b422;color:#111;border:0;border-radius:3px;padding:12px 18px;font-size:18px;font-weight:700}
+/* fixes after first render */
+html body:not(#_a):not(#_b):not(#_c) #kn-hero,html body:not(#_a):not(#_b):not(#_c) #kn-pills,html body:not(#_a):not(#_b):not(#_c) #steps-card{display:none!important}
+html body:not(#_a):not(#_b):not(#_c) #brand-lockup svg,html body:not(#_a):not(#_b):not(#_c) #brand-lockup .brand-mark{display:none!important}
+html body:not(#_a):not(#_b):not(#_c) #brand-lockup .brand-name{font-size:25px!important;white-space:nowrap}
+html body:not(#_a):not(#_b):not(#_c) #top-deposit-btn{white-space:nowrap;padding:9px 11px!important;font-size:14px!important}
+html body:not(#_a):not(#_b):not(#_c) #balance-pill{padding:4px 7px!important;font-size:14px!important;white-space:nowrap}
+html body:not(#_a):not(#_b):not(#_c) #topbar{gap:6px!important;padding:10px 10px!important}
+html body:not(#_a):not(#_b):not(#_c) #page-lobby .hero-copy{max-width:64%!important}
+html body:not(#_a):not(#_b):not(#_c) #page-lobby .reference-hero-title{font-size:27px!important}
+html body:not(#_a):not(#_b):not(#_c) #page-lobby .reference-hero-sub{max-width:100%!important;font-size:15px!important}
+/* second pass */
+html body:not(#_a):not(#_b):not(#_c) #topbar .brand-lockup .brand-name::before{content:none!important;display:none!important}
+html body:not(#_a):not(#_b):not(#_c) #topbar .brand-lockup .brand-name{font-size:26px!important;font-weight:800!important;letter-spacing:-1px!important;color:#fff!important}
+html body:not(#_a):not(#_b):not(#_c) #topbar .brand-lockup .brand-name b{background:#d9302a!important;color:#fff!important;font-size:13px!important;padding:2px 5px!important;border-radius:3px!important;margin-left:3px!important;letter-spacing:0!important;-webkit-text-fill-color:#fff!important}
+html body:not(#_a):not(#_b):not(#_c) #balance-pill,html body:not(#_a):not(#_b):not(#_c) #top-deposit-btn,html body:not(#_a):not(#_b):not(#_c) #top-notification-btn{flex:0 0 auto}
+html body:not(#_a):not(#_b):not(#_c) #kdm-page-title{font-size:21px!important}
+html body:not(#_a):not(#_b):not(#_c) #page-lobby .hero-main{text-align:left!important;align-items:flex-start!important}
+html body:not(#_a):not(#_b):not(#_c) #page-lobby .hero-copy{max-width:62%!important;text-align:left!important}
+html body:not(#_a):not(#_b):not(#_c) #page-lobby .reference-hero-title{font-size:25px!important;text-align:left!important}
+html body:not(#_a):not(#_b):not(#_c) #page-lobby .reference-hero-sub{text-align:left!important;font-size:14px!important;margin:8px 0 12px!important}
+html body:not(#_a):not(#_b):not(#_c) #page-lobby .hero-coins{right:0!important;top:14px!important;width:170px!important}
+html body:not(#_a):not(#_b):not(#_c) #page-lobby .hero-coins span{left:2px!important;top:6px!important;font-size:64px!important}
+html body:not(#_a):not(#_b):not(#_c) #page-lobby .hero-main::after{right:12px!important;top:16px!important;width:78px!important;height:78px!important;font-size:46px!important;border-width:4px!important}
+html body:not(#_a):not(#_b):not(#_c) #wins-banner .wins-heading{font-size:16px!important}
+html body:not(#_a):not(#_b):not(#_c) #wins-banner .wins-heading b{font-size:16px!important;white-space:nowrap}
+html body:not(#_a):not(#_b):not(#_c) #wins-banner .wins-heading>span:first-child{background:none!important;width:auto!important;height:auto!important;font-size:22px!important;margin-right:6px}
+html body:not(#_a):not(#_b):not(#_c) #wins-banner .wins-heading>span:first-child::before,html body:not(#_a):not(#_b):not(#_c) #wins-banner .wins-heading::before{display:none!important}
+html body:not(#_a):not(#_b):not(#_c) #wins-banner .wins-heading .live{font-size:0!important;background:none!important;border:0!important;padding:0!important}
+html body:not(#_a):not(#_b):not(#_c) #wins-banner .wins-heading .live *{display:none!important}
+html body:not(#_a):not(#_b):not(#_c) #wins-banner .wins-heading .live::after{content:"● Live";font-size:15px;color:#22c55e;font-weight:600}
+html body:not(#_a):not(#_b):not(#_c) #page-lobby .quick-cabinet{grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-auto-flow:row!important;grid-auto-columns:auto!important}
+html body:not(#_a):not(#_b):not(#_c) #page-lobby .quick-cabinet .quick-cabinet-btn{min-width:0!important;width:auto!important;flex:none!important}
+/* third pass */
+html body:not(#_a):not(#_b):not(#_c) #topbar .brand-lockup .brand-name{background:none!important;-webkit-text-fill-color:#fff!important;color:#fff!important;font-size:24px!important;overflow:visible!important;text-overflow:clip!important}
+html body:not(#_a):not(#_b):not(#_c) #topbar .brand-lockup .brand-name b{display:inline-block!important;overflow:visible!important;text-overflow:clip!important;white-space:nowrap!important;font-size:12px!important;vertical-align:middle}
+html body:not(#_a):not(#_b):not(#_c) #topbar .brand-text,html body:not(#_a):not(#_b):not(#_c) #topbar .brand-lockup{overflow:visible!important;max-width:none!important}
+html body:not(#_a):not(#_b):not(#_c) #topbar{gap:4px!important;padding:10px 8px!important}
+html body:not(#_a):not(#_b):not(#_c) #kdm-menu-btn,html body:not(#_a):not(#_b):not(#_c) #kdm-back,html body:not(#_a):not(#_b):not(#_c) #top-notification-btn{width:30px!important;min-width:0!important;padding:0!important}
+html body:not(#_a):not(#_b):not(#_c) #balance-pill{padding:4px 6px!important;font-size:13px!important;gap:5px!important}
+html body:not(#_a):not(#_b):not(#_c) #balance-pill .currency{font-size:12px!important}
+html body:not(#_a):not(#_b):not(#_c) #top-deposit-btn{padding:9px 9px!important;font-size:13px!important}
+html body:not(#_a):not(#_b):not(#_c) #topbar .top-actions{gap:4px!important}
+html body:not(#_a):not(#_b):not(#_c) #page-lobby .hero-coins{width:124px!important;right:6px!important;top:12px!important}
+html body:not(#_a):not(#_b):not(#_c) #page-lobby .hero-coins span{left:6px!important;top:0!important;font-size:50px!important}
+html body:not(#_a):not(#_b):not(#_c) #page-lobby .hero-main::after{right:8px!important;top:48px!important;width:64px!important;height:64px!important;font-size:38px!important}
+html body:not(#_a):not(#_b):not(#_c) #page-lobby .hero-copy{max-width:60%!important}
+html body:not(#_a):not(#_b):not(#_c) #wins-banner .wins-heading>span:first-child{display:none!important}
+html body:not(#_a):not(#_b):not(#_c) #wins-banner .wins-heading::before{content:"🏆";display:inline!important;font-size:22px;margin-right:6px;background:none!important;width:auto!important;height:auto!important}
+html body:not(#_a):not(#_b):not(#_c) #wins-banner .wins-heading{justify-content:flex-start!important}
+html body:not(#_a):not(#_b):not(#_c) #wins-banner .wins-heading .live-wins{margin-left:auto;font-size:0!important;background:none!important;border:0!important;padding:0!important}
+html body:not(#_a):not(#_b):not(#_c) #wins-banner .wins-heading .live-wins i{display:none!important}
+html body:not(#_a):not(#_b):not(#_c) #wins-banner .wins-heading .live-wins::after{content:"● Live";font-size:15px;color:#22c55e;font-weight:600}
+html body:not(#_a):not(#_b):not(#_c) #page-lobby .sp-art::after{content:none!important}
+html body:not(#_a):not(#_b):not(#_c) #page-lobby .sp-art{width:110px!important;height:110px!important;right:8px!important;color:#fff}
+html body:not(#_a):not(#_b):not(#_c) #page-lobby .sp-art svg{width:100%!important;height:100%!important}
+html body:not(#_a):not(#_b):not(#_c) #page-lobby .quick-cabinet .quick-cabinet-btn b,html body:not(#_a):not(#_b):not(#_c) #page-lobby .quick-cabinet .quick-cabinet-btn{white-space:nowrap!important;font-size:12px!important}
+html body:not(#_a):not(#_b):not(#_c) #bottom-nav button{font-size:12.5px!important;white-space:nowrap}
+/* fourth pass */
+@media (max-width:400px){ html body:not(#_a):not(#_b):not(#_c) #coin-icon{display:none!important} html body:not(#_a):not(#_b):not(#_c) #topbar .brand-lockup .brand-name{font-size:22px!important} }
+html body:not(#_a):not(#_b):not(#_c) #topbar{overflow:visible!important}
+html body:not(#_a):not(#_b):not(#_c) #topbar .top-actions{min-width:0}
+html body:not(#_a):not(#_b):not(#_c) #page-lobby .sp-art svg{display:none!important}
+html body:not(#_a):not(#_b):not(#_c) #page-lobby .sp-art::after{content:"⚽"!important;font-size:96px;line-height:1;display:block}
+/* fifth pass: header actions always visible, nav without filled tiles */
+html body:not(#_a):not(#_b):not(#_c) #top-deposit-btn,html body:not(#_a):not(#_b):not(#_c) #top-notification-btn{display:flex!important;visibility:visible!important;opacity:1!important}
+html body:not(#_a):not(#_b):not(#_c) #top-notification-btn{align-items:center;justify-content:center}
+html body:not(#_a):not(#_b):not(#_c) #top-notification-btn svg{width:22px;height:22px;color:#e6b422!important;fill:currentColor}
+html body:not(#_a):not(#_b):not(#_c) #bottom-nav button[data-page],html body:not(#_a):not(#_b):not(#_c) #bottom-nav button[data-page].active,html body:not(#_a):not(#_b):not(#_c) #bottom-nav button[data-page].kdm-on{background:none!important;box-shadow:none!important}
+html body:not(#_a):not(#_b):not(#_c) #bottom-nav button[data-page].active .nav-icon,html body:not(#_a):not(#_b):not(#_c) #bottom-nav button[data-page].kdm-on .nav-icon{background:none!important;box-shadow:none!important}
+@media (max-width:400px){ html body:not(#_a):not(#_b):not(#_c) #balance-pill{font-size:12px!important;padding:4px 5px!important} html body:not(#_a):not(#_b):not(#_c) #balance-pill .currency{font-size:11px!important} html body:not(#_a):not(#_b):not(#_c) #top-deposit-btn{font-size:12px!important;padding:8px 7px!important} html body:not(#_a):not(#_b):not(#_c) #topbar .brand-lockup .brand-name{font-size:21px!important} html body:not(#_a):not(#_b):not(#_c) #kdm-page-title{font-size:19px!important} }
+/* connection problem box */
+html body:not(#_a):not(#_b):not(#_c) .tl-err{text-align:center;padding:26px 16px;color:#fff}
+html body:not(#_a):not(#_b):not(#_c) .tl-err p{white-space:pre-line;margin:0 0 16px;font-size:16px;line-height:1.5;color:#e6b422}
+html body:not(#_a):not(#_b):not(#_c) .tl-err button{display:block;margin:10px auto 0;min-width:220px;padding:13px 18px;border:0;border-radius:4px;background:#e6b422;color:#111;font-size:16px;font-weight:700}
+html body:not(#_a):not(#_b):not(#_c) .tl-err button.alt{background:#1a1a1a;color:#fff;border:1px solid #2a2a2a}
+html body:not(#_a):not(#_b):not(#_c).tl-full #pages .page.active>.tl-err{display:block!important}
+html body:not(#_a):not(#_b):not(#_c) #loading .tl-err{padding-top:12px}
+html body:not(#_a):not(#_b):not(#_c) .tl-toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:99999;max-width:88vw;white-space:pre-line;text-align:center;background:#111;color:#fff;border:1px solid #e6b422;border-radius:8px;padding:12px 16px;font-size:14px;line-height:1.4}

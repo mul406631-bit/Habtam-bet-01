@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a1050">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Gold 888</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="bgLayer" aria-hidden="true">
+  <div class="skyBase"></div>
+  <div id="sceneHost"></div>
+  <canvas id="fw"></canvas>
+  <canvas id="floor"></canvas>
+</div>
+
+<div id="stage" class="land">
+  <div id="ui">
+
+    <div id="hero" aria-hidden="true">
+      <div class="heroPic hero"><img src="assets/img/hero.png" alt="" draggable="false"><i class="hs hs1"></i><i class="hs hs2"></i></div>
+      <div class="heroPic title" id="title"><img src="assets/img/title.png" alt="Gold 888" draggable="false"><i class="shine"></i><i class="hs hs6"></i><i class="hs hs7"></i><i class="hs hs8"></i></div>
+      <img class="fcoin fc1" src="assets/img/fcoin1.png" alt="" draggable="false"><img class="fcoin fc2" src="assets/img/fcoin2.png" alt="" draggable="false"><img class="fcoin fc3" src="assets/img/fcoin3.png" alt="" draggable="false"><img class="fcoin fc4" src="assets/img/fcoin4.png" alt="" draggable="false">
+      <img class="gem gA" src="assets/img/gemB1.png" alt="" draggable="false"><img class="gem gB" src="assets/img/gemB2.png" alt="" draggable="false"><img class="gem gC" src="assets/img/gemR.png" alt="" draggable="false">
+      <img class="gem gD" src="assets/img/gemR.png" alt="" draggable="false"><img class="gem gE" src="assets/img/gemB2.png" alt="" draggable="false"><img class="gem gF purple" src="assets/img/gemB2.png" alt="" draggable="false">
+      <img class="gem gL" src="assets/img/gemSideL.png" alt="" draggable="false"><img class="gem gR2" src="assets/img/gemSideR.png" alt="" draggable="false">
+    </div>
+
+    <header id="topbar">
+      <button class="tbtn" id="btnBack" aria-label="Back to lobby"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4 7 12l8 8"/></svg></button>
+      <div id="wallet" class="gpanel" role="button" tabindex="0" aria-label="Wallet"><span class="avatar"><img src="assets/img/avatar.png" alt=""></span><span class="wInfo"><b class="pName">Player123</b><span class="wRow"><img class="wCoin" src="assets/img/coinSm.png" alt=""><span class="wVal"><span id="balance">0.00</span> <span class="nc">Br</span></span></span></span><button id="plusBtn" class="wPlus" aria-label="Deposit"><i></i><i class="v"></i></button></div>
+      <button class="tbtn menu" id="btnMenu" aria-label="Settings"><svg><use href="#ic-gear" width="100%" height="100%"/></svg></button>
+    </header>
+
+    <button id="jackpot" class="gpanel red"><img class="trophy" src="assets/img/trophyJ.png" alt=""><span class="jt"><b>TOP PRIZE</b><span class="jv"><span class="num" id="jpNum">0.00</span> <span class="nc">Br</span></span></span></button>
+
+    <section id="machine">
+      <div class="bulbs top"></div><div class="bulbs bot"></div><div class="bulbs lft"></div><div class="bulbs rgt"></div>
+      <div id="reelWin">
+        <div id="reels"></div>
+        <svg id="lineSvg" preserveAspectRatio="none"></svg>
+        <div id="winBanner"></div>
+      </div>
+    </section>
+
+    <div id="controls">
+      <section id="betPanel" class="gpanel">
+        <b>Bet Amount</b>
+        <div class="betBox"><img src="assets/img/coinIc.png" alt=""><span><span id="betVal">0.00</span> <span class="nc">Br</span></span></div>
+        <div class="betRow"><button id="betMinus" class="sqBtn" aria-label="Decrease bet"><i></i></button><button id="betPlus" class="sqBtn" aria-label="Increase bet"><i></i><i class="v"></i></button></div>
+      </section>
+      <button id="autoBtn" class="actBtn blue"><svg class="aIco"><use href="#ic-auto" width="100%" height="100%"/></svg><span id="autoLbl">Auto Play</span><i class="shine"></i></button>
+      <button id="maxBtn" class="actBtn purple"><svg class="aIco"><use href="#ic-stack" width="100%" height="100%"/></svg><span>Max Bet</span><i class="shine"></i></button>
+      <button id="bannerBtn" class="gpanel winBig"><img src="assets/img/gift.png" alt=""><span><b>Win Big !</b><i>See the Paytable</i></span></button>
+      <button id="spinBtn" class="actBtn green"><img class="ball" src="assets/img/ball.png" alt=""><span id="spinLbl">SPIN</span><i class="shine"></i></button>
+      <section id="balPanel" class="gpanel"><b>Your Balance</b><div class="pv"><img src="assets/img/coinIc.png" alt=""><span><span id="balance2">0.00</span> <span class="nc">Br</span></span></div></section>
+      <section id="tgtPanel" class="gpanel"><b>Session Win</b><div class="pv"><img src="assets/img/target.png" alt=""><span><span id="tgtVal">0.00</span> <span class="nc">Br</span></span></div><div class="bar"><i id="tgtBar"></i></div></section>
+      <section id="lwPanel" class="gpanel"><b>Last Wins</b><div class="crowns" id="crowns"></div></section>
+      <button id="prizePanel" class="gpanel purple"><img src="assets/img/trophyP.png" alt=""><span class="pz"><b>2nd Prize</b><span class="pv2"><span id="prizeVal">0.00</span> <span class="nc">Br</span></span></span></button>
+      <div id="autoMenu" class="gpanel"></div>
+    </div>
+
+  </div>
+
+  <aside id="drawer" class="gpanel">
+    <h3 class="gold">Settings</h3>
+    <button data-act="sound"><span>Sound</span><i class="sw" id="swSound"></i></button>
+    <button data-act="haptic"><span>Vibration</span><i class="sw" id="swHaptic"></i></button>
+    <button data-act="fullscreen"><span>Fullscreen</span><i class="chev"></i></button>
+    <button data-act="paytable"><span>Paytable / Info</span><i class="chev"></i></button>
+    <button data-act="rank"><span>Ranking</span><i class="chev"></i></button>
+    <button data-act="bonus"><span>Invite &amp; Earn</span><i class="chev"></i></button>
+    <p class="ver">Gold 888 · Tolo Birr</p>
+  </aside>
+  <div id="scrim"></div>
+  <div id="modalRoot"></div>
+  <div id="toastRoot"></div>
+</div>
+
+<canvas id="fx"></canvas>
+
+<script src="js/config.js"></script>
+<script src="js/art.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/fireworks.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

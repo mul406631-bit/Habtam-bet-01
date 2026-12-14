@@ -1,0 +1,6 @@
+/* BOOM LADDER overlay (kdm_boom.js): full-screen canvas game shown while page "tower" is open. */
+#bl-root{position:fixed;inset:0;z-index:99990;display:none;background:#120a2a;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+#bl-root.bl-on{display:block}
+#bl-root canvas{position:fixed;left:50%;top:50%;display:block;touch-action:none}
+#bl-ld{position:fixed;inset:0;display:grid;place-items:center;color:#ffd23f;font:800 24px "Baloo 2",system-ui}
+html.bl-open,html.bl-open body{overflow:hidden}

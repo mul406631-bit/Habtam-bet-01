@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Tolo Birr – Dragon vs Tiger</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<div id="stage">
+ <div class="glow" style="left:900px;top:150px;width:160px;height:260px;background:#2a6bff;animation:pulse 2.6s ease-in-out infinite"></div>
+ <div class="glow" style="left:1520px;top:180px;width:150px;height:260px;background:#ff6a1a;animation:pulse2 2.2s ease-in-out infinite"></div>
+ <div class="glow" style="left:1110px;top:165px;width:50px;height:40px;background:#6fe6ff;animation:pulse 1.4s ease-in-out infinite;filter:blur(10px)"></div>
+ <div class="glow" style="left:1455px;top:140px;width:50px;height:40px;background:#ffe45a;animation:pulse2 1.6s ease-in-out infinite;filter:blur(10px)"></div>
+ <div class="glow" style="left:760px;top:0;width:180px;height:90px;background:#ffd890;animation:pulse2 2.8s ease-in-out infinite"></div>
+ <div class="glow" style="left:400px;top:20px;width:160px;height:200px;background:#8a3cff;animation:pulse 3.2s ease-in-out infinite;opacity:.4"></div>
+ <div class="lay" id="sign"></div><div class="lay" id="logo"></div>
+ <div class="shine" style="left:960px;top:60px;width:700px;height:440px;clip-path:polygon(0 30%,60% 5%,100% 20%,95% 90%,30% 100%)"></div>
+ <div class="zlay idle" id="zd"></div><div class="zlay idle" id="zt"></div>
+
+ <!-- the plate has "1:1" baked in; it is not what the server pays, so it is covered and replaced by the real total return -->
+ <img class="pt" src="assets/dpatch.png" alt="" style="left:352px;top:738px;width:126px;height:40px"><div class="pay" id="payD" style="left:352px;top:738px"></div>
+ <img class="pt" src="assets/tpatch.png" alt="" style="left:1208px;top:738px;width:126px;height:40px"><div class="pay" id="payT" style="left:1208px;top:738px"></div>
+
+ <div class="num" id="bal"></div><div class="num" id="players">1</div><div class="num" id="total">0.00</div>
+ <div id="hist"></div>
+ <div id="chips"></div>
+ <div id="cards"></div>
+
+ <div class="hs" id="topup" style="left:1488px;top:18px;width:66px;height:62px;border-radius:30px"></div>
+ <div class="hs" id="menu" style="left:1568px;top:12px;width:84px;height:76px;border-radius:30px"></div>
+ <div class="hs" id="table-hit" style="left:0;top:590px;width:1672px;height:220px"></div>
+ <div class="hs" data-chip="10" style="left:312px;top:818px;width:120px;height:120px;border-radius:60px"></div>
+ <div class="hs" data-chip="25" style="left:440px;top:818px;width:120px;height:120px;border-radius:60px"></div>
+ <div class="hs" data-chip="50" style="left:568px;top:818px;width:120px;height:120px;border-radius:60px"></div>
+ <div class="hs" data-chip="100" style="left:695px;top:818px;width:120px;height:120px;border-radius:60px"></div>
+ <div class="hs" data-chip="500" style="left:823px;top:818px;width:120px;height:120px;border-radius:60px"></div>
+ <div class="hs" id="dbl" style="left:960px;top:830px;width:94px;height:94px;border-radius:50%"></div>
+ <div id="sel"></div>
+ <div class="hs btn off" id="deal" style="left:1380px;top:826px;width:276px;height:112px;background-position:-1380px -826px"></div>
+ <div id="msg"></div>
+ <canvas id="fx" width="1672" height="941"></canvas>
+ <div id="modal"><div id="mbody"></div></div>
+</div>
+<script src="game.js"></script></body></html>

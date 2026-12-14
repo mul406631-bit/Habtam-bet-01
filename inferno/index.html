@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#1a0404"><title>Inferno Streak</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2a0"/><stop offset=".5" stop-color="#ffc619"/><stop offset="1" stop-color="#c06a00"/></linearGradient><symbol id="crown" viewBox="0 0 64 46"><path d="M4 42 0 8l18 15L32 2l14 21L64 8l-4 34z" fill="url(#gg)" stroke="#8a4a00" stroke-width="2"/><circle cx="32" cy="7" r="3.2" fill="#ff3b3b"/><circle cx="4" cy="9" r="3" fill="#ff3b3b"/><circle cx="60" cy="9" r="3" fill="#ff3b3b"/></symbol></defs></svg>
+<canvas id="bg"></canvas>
+<div id="app">
+<header id="top">
+ <div id="tl" class="pn"><div id="logo"><svg class="crown"><use href="#crown"/></svg><div><span class="gold">KDM</span><small>Mini App</small></div></div>
+ <nav><button data-n="home">🏠<span>Home</span></button><button data-n="games">🎮<span>Games ▾</span></button><button data-n="rank">🏆<span>Ranking</span></button></nav></div>
+ <div id="tr"><button id="wallet" class="pn">👛<b id="bal">0.00 Br</b></button>
+ <button id="me">🧑🏾<i></i></button><button id="menu">☰</button></div>
+</header>
+<aside id="pl" class="pn"><h3>🏆 Recent Winners</h3><ul id="plist"></ul><button id="more" data-o="0">Show More ⌄</button></aside>
+<main id="st"></main>
+<section id="mu" class="pn"><h4>Current Multiplier</h4><p id="mv" class="gold">1.00x</p></section>
+<section id="lw" class="pn"><span class="ic">🏆</span><div><h4>Last Win</h4><p class="v gold" id="lwv">0.00 Br</p></div></section>
+<section id="bl" class="pn"><span class="ic">🪙</span><div><h4>Your Balance</h4><p class="v gold" id="blv">0.00 Br</p></div></section>
+<section id="nr" class="pn"><span class="ic">⏱️</span><div><h4>Round Status</h4><p class="v red" id="tm">READY</p></div></section>
+<section id="ac" class="pn"><div class="row"><span>Auto Cash Out</span><button id="asw" class="sw"><em>ON</em><u></u></button></div><button id="at">@ 5.00x ⌄</button></section>
+<footer id="ct">
+ <div id="bet" class="pn"><h4>Bet Amount</h4><div class="bar"><span>🪙</span><button id="minus" class="rb">−</button><b id="bv">100.00 Br</b><button id="plus" class="rb">+</button></div></div>
+ <button id="go"><span class="rk">🚀</span><span><b id="gt">Start Game</b><small id="gs">Good Luck!</small></span></button>
+ <button id="info" class="pn"><span class="ic">📊</span><span>Game Info</span></button>
+ <button id="bk"><span class="ic">⬅</span><span>Back</span></button>
+</footer>
+</div>
+<div id="modal"></div><div id="toast"></div><canvas id="fx"></canvas>
+<script src="game.js"></script>
+</body></html>

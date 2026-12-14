@@ -1,0 +1,78 @@
+/* PLAY NOW GOLD THEME (black + gold) -- loaded LAST. Visual only; no routes, bets, payouts or API touched.
+   Remove the <link> in index.html to revert. */
+:root{--pg-bg:#0b0b0d;--pg-card:#17171b;--pg-card2:#202026;--pg-line:#33302a;--pg-gold:#e8b923;--pg-gold2:#ffd54a;--pg-mut:#b9b3a3;--pg-red:#e5333b;
+--pg-goldg:linear-gradient(180deg,#ffd54a,#e8b923 60%,#c99a10)}
+html,body{background:var(--pg-bg)!important;color:#fff}
+body{background-image:radial-gradient(120% 40% at 50% -5%,#3a2c07 0,transparent 70%)!important}
+#content{background:transparent!important}
+#topbar{background:#0b0b0d!important;border-bottom:1px solid var(--pg-line)!important}
+.brand-name,.brand-name b{color:var(--pg-gold2)!important;-webkit-text-fill-color:var(--pg-gold2)!important;background:none!important;font-weight:900!important}
+.brand-tagline{color:var(--pg-mut)!important}
+#balance-pill{background:var(--pg-card)!important;border:1px solid var(--pg-line)!important;color:#fff!important}
+#top-deposit-btn{background:var(--pg-goldg)!important;color:#111!important;border:0!important;font-weight:800;border-radius:6px!important}
+#kdm-avatar{background:#e1aa12!important;color:#fff!important;border:0!important}
+.notif-dot,.quick-new em{background:var(--pg-red)!important;color:#fff!important}
+/* hero */
+.reference-hero .hero-main,.reference-hero .hero-side,.sports-promo{background:linear-gradient(110deg,#2b1f03,#6b4a06 55%,#c99a10)!important;border:1px solid var(--pg-gold)!important;box-shadow:0 0 18px rgba(232,185,35,.25);border-radius:10px!important}
+.reference-hero-title,.sp-title span{color:var(--pg-gold2)!important}
+.hero-cta,.kn-cta,.sp-cta{background:var(--pg-goldg)!important;color:#111!important;font-weight:800!important;border:0!important;border-radius:6px!important}
+/* quick tiles */
+.quick-cabinet-btn,.kb-promo{background:var(--pg-card)!important;border:1px solid var(--pg-line)!important;border-radius:4px!important;color:#fff!important}
+.quick-cabinet-btn .ico,.kb-promo i{color:var(--pg-gold)!important;fill:var(--pg-gold)!important}
+.kb-promo span{color:var(--pg-gold2)!important}
+/* wins */
+.wins-heading b{color:#fff!important;letter-spacing:.5px}
+.wins-heading::before{content:"";display:inline-block;width:14px;height:14px;background:var(--pg-gold);margin-right:8px;vertical-align:middle}
+.wins-heading>span:first-child{display:none}
+#wins-banner{background:transparent!important;border:0!important}
+/* tabs + search */
+.cabinet-tab{background:transparent!important;color:var(--pg-mut)!important;border:0!important;border-radius:0!important}
+.cabinet-tab.active{background:var(--pg-gold)!important;color:#111!important}
+.cabinet-tab.active .ico{fill:#111!important;color:#111!important}
+.search-wrap{background:transparent!important;border:1px solid var(--pg-line)!important;border-radius:4px!important}
+.search-wrap input{color:#fff!important}
+.section-title{color:#fff!important}
+.view-all-btn{color:var(--pg-gold2)!important}
+/* bottom nav */
+#bottom-nav,.bottom-nav,nav.tabbar{background:#101012!important;border-top:1px solid var(--pg-line)!important}
+#bottom-nav button.active,.bottom-nav button.active{background:#22c55e!important;color:#fff!important}
+
+/* ---- v2: closer to the reference screenshot ---- */
+/* 4 quick tiles in one row, square, NEW ribbon in the corner */
+.quick-cabinet{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:8px!important;overflow:visible!important}
+.quick-cabinet .quick-cabinet-btn:nth-child(n+5){display:none!important}
+.quick-cabinet-btn{position:relative;flex-direction:column;min-height:92px;font-weight:800;font-size:13px}
+.quick-cabinet-btn .ico{width:34px!important;height:34px!important}
+.quick-new em{position:absolute!important;top:-6px;right:-2px;border-radius:0!important;font-style:normal;font-weight:800;font-size:11px;padding:3px 8px}
+.kb-promos{display:none!important}
+/* recent big wins cards: cover on top, game name, amount in gold */
+.win-chip{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+.win-chip .win-thumb{border-radius:4px!important}
+.win-chip .win-game{color:#fff!important;font-weight:700!important}
+.win-chip .amt,.win-chip .win-amt-row{color:var(--pg-gold2)!important;font-weight:800!important}
+/* tabs: gold active block + arrow look */
+.cabinet-tabs{border-bottom:1px solid var(--pg-line)!important;gap:0!important}
+.cabinet-tab{padding:14px 18px!important;font-weight:700}
+/* game cards square corners like the reference */
+.game-grid .game-tile,.game-grid>*{border-radius:4px!important}
+/* bottom nav: 5 flat items, active = solid green block */
+#bottom-nav{display:grid!important;grid-template-columns:repeat(5,1fr)!important;background:#0f0f11!important;border:0!important;border-top:1px solid var(--pg-line)!important;border-radius:0!important;box-shadow:none!important;padding:0!important;height:64px}
+#bottom-nav::before{display:none!important}
+#bottom-nav button{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:0!important;background:transparent!important;color:#c9c9cf!important;font-size:12px;font-weight:700;height:100%}
+#bottom-nav button .nav-icon{background:transparent!important;box-shadow:none!important;width:auto!important;height:auto!important;color:inherit!important;transform:none!important}
+#bottom-nav button.active,#bottom-nav button.kdm-on{background:#22c55e!important;color:#fff!important}
+#bottom-nav button.active .nav-icon,#bottom-nav button.kdm-on .nav-icon{background:transparent!important;box-shadow:none!important;color:#fff!important}
+#bottom-nav .nav-crown{transform:none!important;margin:0!important;width:auto!important;border-radius:0!important}
+/* floating support button */
+#pg-support-fab{position:fixed;right:14px;bottom:84px;z-index:50;width:58px;height:58px;min-height:0!important;border-radius:50%!important;padding:0;background:var(--pg-goldg)!important;border:0!important;color:#111!important;box-shadow:0 4px 14px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center}
+#pg-support-fab .ico{width:30px!important;height:30px!important;color:#111!important;fill:none!important;stroke:#111!important}
+
+/* ---- v3: final palette = black base, GOLD accents/amounts, GREEN for action buttons, RED only for LIVE/NEW ---- */
+:root{--pg-green:linear-gradient(180deg,#34d97a,#16a34a);--pg-ok:#22c55e}
+#deposit-form button,#withdraw-form button,.primary-game-btn,.wh-deposit,button#history-more,button#open-bot-chat{background:var(--pg-green)!important;color:#fff!important;border:0!important;box-shadow:0 0 12px rgba(34,197,94,.35)!important;font-weight:800!important}
+.wh-withdraw,#invite-copy{background:var(--pg-goldg)!important;color:#111!important;border:0!important;font-weight:800!important}
+.balance,#balance,.amt,.win-amt,.stat-value{color:var(--pg-gold2)!important}
+.badge-live,.live-wins i{background:var(--pg-red)!important}
+input,select,textarea{background:#111114!important;border:1px solid var(--pg-line)!important;color:#fff!important}
+input:focus,select:focus,textarea:focus{border-color:var(--pg-gold)!important;outline:0!important;box-shadow:0 0 0 2px rgba(232,185,35,.25)!important}
+.back-btn{color:var(--pg-gold2)!important}

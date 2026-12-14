@@ -1,0 +1,16 @@
+<!doctype html><html><body style="margin:0;background:#000"><script>
+var bal=1000, queue=[], calls=[], exits=[], hist=[];
+window.__queue=queue; window.__calls=calls; window.__exits=exits; window.__hist=hist; window.__setBal=function(b){bal=b};
+window.__rtHost={boot:{min:1,max:10000,chips:[10,25,50,100,500],history:[]},
+ balance:function(){return Promise.resolve({balance:bal})},
+ play:function(a){calls.push(a); if(a.stake>bal) return Promise.reject(new Error("insufficient"));
+  var r=queue.shift()||{spin:17,payout:0}; if(r.error) return Promise.reject(new Error(r.error));
+  bal=bal-a.stake+(r.payout||0);
+  return new Promise(function(res){setTimeout(function(){res({spin:r.spin,payout:r.payout||0,commit:"abcdef0123456789ffff",seed:"0123456789abcdefaaaa"})},120)})},
+ remember:function(n){hist.unshift(n)},
+ openWallet:function(){exits.push("wallet")}, exit:function(p){exits.push(p||"lobby")}};
+</script><iframe id="f" style="width:100vw;height:100vh;border:0"></iframe>
+<script>
+var FAST=/fast=1/.test(location.search), SPEED='<script>(function(){var s=8,st=window.setTimeout,pn=performance.now.bind(performance),raf=window.requestAnimationFrame.bind(window);window.setTimeout=function(f,m){return st(f,(m||0)/s)};performance.now=function(){return pn()*s};window.requestAnimationFrame=function(cb){return raf(function(){cb(performance.now())})}})()<\/script>';
+fetch("../roulette_stage/index.html").then(function(r){return r.text()}).then(function(h){h=h.replace("<head>",'<head><base href="'+new URL("../roulette_stage/",location.href).href+'">'+(FAST?SPEED:''));document.getElementById("f").srcdoc=h});
+</script></body></html>

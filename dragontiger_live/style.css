@@ -1,0 +1,77 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{margin:0;height:100%;background:#07020c;overflow:hidden;font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;color:#fff}
+#stage{position:absolute;left:0;top:0;width:1672px;height:941px;transform-origin:0 0;overflow:hidden;background:#12051f url(assets/plate.jpg) 0 0/1672px 941px}
+.abs{position:absolute}
+.glow{position:absolute;border-radius:50%;mix-blend-mode:screen;pointer-events:none;filter:blur(20px)}
+@keyframes pulse{0%,100%{opacity:.1}50%{opacity:.85}}
+@keyframes pulse2{0%,100%{opacity:.7}50%{opacity:.1}}
+.lay{position:absolute;background:url(assets/plate.jpg) no-repeat;background-size:1672px 941px;pointer-events:none;mix-blend-mode:screen}
+#sign{left:900px;top:20px;width:772px;height:500px;background-position:-900px -20px;filter:brightness(1.6) saturate(1.3);animation:pulse 2s ease-in-out infinite;
+ -webkit-mask-image:radial-gradient(ellipse 50% 50% at 52% 52%,#000 40%,transparent 80%);mask-image:radial-gradient(ellipse 50% 50% at 52% 52%,#000 40%,transparent 80%)}
+#logo{left:20px;top:10px;width:350px;height:120px;background-position:-20px -10px;filter:brightness(1.5);animation:pulse2 2.4s ease-in-out infinite;
+ -webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 40%,transparent 80%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 40%,transparent 80%)}
+.zlay{position:absolute;overflow:hidden;pointer-events:none;mix-blend-mode:screen;background:url(assets/plate.jpg) no-repeat;background-size:1672px 941px;filter:brightness(1.8) saturate(1.5);opacity:0;transition:opacity .3s}
+.zlay.on{opacity:.5;animation:zp 1.2s ease-in-out infinite}
+.zlay.win{opacity:.95;animation:zw .4s ease-in-out infinite alternate}
+.zlay.idle{opacity:.18;animation:zi 3s ease-in-out infinite}
+@keyframes zp{50%{opacity:.25}}@keyframes zw{to{opacity:.3}}@keyframes zi{50%{opacity:.04}}
+#zd{left:80px;top:612px;width:648px;height:176px;border-radius:44px;background-position:-80px -612px}
+#zt{left:944px;top:612px;width:652px;height:176px;border-radius:44px;background-position:-944px -612px}
+.shine{position:absolute;overflow:hidden;pointer-events:none}
+.shine::after{content:"";position:absolute;top:-30px;left:-90px;width:60px;height:560px;background:linear-gradient(90deg,transparent,rgba(255,240,170,.45),transparent);transform:rotate(18deg);animation:sweep 5s ease-in-out infinite}
+@keyframes sweep{0%{left:-90px}55%,100%{left:800px}}
+.num{position:absolute;font:800 34px/1 "Trebuchet MS",Arial,sans-serif;white-space:nowrap;text-shadow:0 2px 3px #000}
+#bal{left:1349px;top:33px;font-size:32px}
+#players{left:142px;top:880px;color:#ffd24a}
+#total{left:1190px;top:880px;width:94px;text-align:center;color:#ffd24a;font-size:36px}
+.hrow{position:absolute;left:26px;width:218px;height:68px}
+.hrow img{position:absolute;left:6px;top:0;width:68px;height:68px}
+.hrow span{position:absolute;left:84px;width:134px;text-align:center;top:18px;font:800 30px/32px "Trebuchet MS",sans-serif}
+.hrow .tie{position:absolute;left:10px;top:4px;width:60px;height:60px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe27a,#c47a00);border:3px solid #fff3b0;font:900 40px/52px sans-serif;text-align:center;color:#3a1e00}
+.hrow.last{background:linear-gradient(90deg,rgba(255,210,70,.28),transparent);border-radius:12px;box-shadow:0 0 14px rgba(255,210,70,.45) inset}
+.hrow.new{animation:hn .6s}
+@keyframes hn{0%{opacity:0;transform:translateX(-30px)}100%{opacity:1;transform:none}}
+.hs{position:absolute;cursor:pointer}
+.btn{background:url(assets/plate.jpg) no-repeat;background-size:1672px 941px;transition:transform .1s,filter .25s;border-radius:50px}
+.btn:active{transform:translateY(3px) scale(.97)}
+.btn.off{filter:grayscale(1) brightness(.5);pointer-events:none}
+#deal.pulse:not(.off){animation:dp 1s infinite}
+@keyframes dp{50%{box-shadow:0 0 36px 12px rgba(90,255,110,.75)}}
+#sel{position:absolute;width:122px;height:122px;border-radius:50%;left:311px;top:812px;border:4px solid #ffe45a;box-shadow:0 0 24px 8px rgba(255,210,60,.85);pointer-events:none;transition:left .2s;animation:cg 1.2s ease-in-out infinite}
+@keyframes cg{50%{box-shadow:0 0 36px 14px rgba(255,210,60,1)}}
+.chipb{position:absolute;width:76px;height:76px;border-radius:50%;transform:translate(-50%,-50%);border:5px dashed rgba(255,255,255,.95);font:900 24px/64px sans-serif;text-align:center;color:#fff;text-shadow:0 1px 2px #000;box-shadow:0 6px 8px #000a;pointer-events:none;z-index:15;animation:cp .25s}
+@keyframes cp{0%{transform:translate(-50%,-90%) scale(1.4);opacity:0}100%{transform:translate(-50%,-50%) scale(1);opacity:1}}
+.chipb.c10{background:#d82a2a}.chipb.c25{background:#2a62e0}.chipb.c50{background:#1e9a3a}.chipb.c100{background:#7a2fc8}.chipb.c500{background:#1a1a1a}
+.card{position:absolute;width:100px;height:140px;border-radius:10px;background:#fff;color:#111;box-shadow:0 8px 16px rgba(0,0,0,.6);font-weight:800;border:1px solid #cfcfcf;overflow:hidden;z-index:20;transition:transform .5s cubic-bezier(.2,.9,.3,1.05),opacity .3s,left .5s,top .5s}
+.card.red{color:#d11a2a}
+.card .c{position:absolute;left:8px;top:4px;text-align:center;line-height:.95}
+.card .c b{display:block;font-size:34px}.card .c small{display:block;font-size:30px}
+.card .big{position:absolute;right:12%;bottom:6%;font-size:70px;line-height:1}
+.card .face{position:absolute;right:8%;bottom:6%;width:56%;height:62%;border-radius:6px;background:linear-gradient(135deg,#d93030,#ffd24a 45%,#2a5bd7);border:3px solid #8a5a00;display:flex;align-items:center;justify-content:center;font-size:42px;color:#fff;text-shadow:0 2px 3px #000}
+.card.back{background:repeating-linear-gradient(45deg,#2c4fd0 0 8px,#17318f 8px 16px);border:6px solid #fff}
+.card.back *{display:none}
+.card.hit{box-shadow:0 0 0 4px #ffe45a,0 0 30px 12px rgba(255,220,60,.9)}
+.lab{position:absolute;z-index:21;font:900 26px/1 sans-serif;text-shadow:0 2px 3px #000;letter-spacing:2px;transform:translateX(-50%)}
+.rip{position:absolute;width:30px;height:30px;border-radius:50%;border:3px solid #ffe45a;transform:translate(-50%,-50%);pointer-events:none;animation:rp .5s forwards;z-index:30}
+@keyframes rp{to{width:100px;height:100px;opacity:0}}
+#msg{position:absolute;left:836px;top:392px;transform:translate(-50%,0) scale(.5);padding:14px 52px;border-radius:26px;font:900 62px/1 Impact,"Arial Black",sans-serif;color:#fff;background:linear-gradient(#ffd23a,#c47a00);border:5px solid #fff3b0;text-shadow:0 3px 0 #6a3d00;opacity:0;pointer-events:none;transition:.35s cubic-bezier(.2,1.4,.4,1);z-index:40;text-align:center;white-space:nowrap;box-shadow:0 0 40px rgba(255,210,60,.8)}
+#msg.show{opacity:1;transform:translate(-50%,0) scale(1)}
+#msg.D{background:linear-gradient(#4f9bff,#1a3fb0);border-color:#bcd7ff;box-shadow:0 0 40px rgba(60,140,255,.9);text-shadow:0 3px 0 #0a1f6a}
+#msg.T{background:linear-gradient(#ff7a3a,#b01a0f);border-color:#ffc9a0;box-shadow:0 0 40px rgba(255,90,40,.9);text-shadow:0 3px 0 #5a0505}
+#msg.E{background:linear-gradient(#5a8fe0,#233f8a);border-color:#b8d0ff}
+#msg small{display:block;font:700 28px/1.2 sans-serif;margin-top:8px;text-shadow:none}
+#fx{position:absolute;inset:0;pointer-events:none;z-index:60}
+#modal{position:absolute;inset:0;background:#000b;z-index:80;display:none;align-items:center;justify-content:center}
+#modal.on{display:flex}
+#modal div{width:900px;background:#1b0830;border:4px solid #e0a52a;border-radius:24px;padding:34px 44px;font-size:30px;line-height:1.45}
+#modal h2{margin:0 0 14px;color:#ffd24a;font:900 48px Impact,sans-serif}
+#modal button{margin-top:16px;padding:12px 40px;font:800 30px sans-serif;border-radius:14px;border:3px solid #ffd877;background:#1646c4;color:#fff;cursor:pointer}
+/* ---- Tolo Birr real-money additions ---- */
+.pt{position:absolute;pointer-events:none;z-index:3}
+.pay{position:absolute;width:126px;height:40px;text-align:center;font:900 italic 36px/40px "Trebuchet MS",Impact,sans-serif;color:#ffe23a;text-shadow:0 2px 0 #7a4a00,0 0 6px #000;pointer-events:none;z-index:4;letter-spacing:.5px}
+#modal div button{margin-right:10px}
+#modal small{font-size:22px;opacity:.8}
+#modal .row{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px}
+#modal code{font-size:18px;word-break:break-all;color:#bfe0ff}
+#busy{position:absolute;left:0;top:0;width:1672px;height:941px;z-index:90;display:none}
+#busy.on{display:block}

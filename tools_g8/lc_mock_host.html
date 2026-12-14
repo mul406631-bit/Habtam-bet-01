@@ -1,0 +1,14 @@
+<!doctype html><html><body style="margin:0;background:#000"><script>
+var T=[{symbol:"trophy",label:"Trophy",kind:"three",multiplier:212.5},{symbol:"gift",label:"Gift",kind:"three",multiplier:34.0},{symbol:"coin",label:"Gold Coin",kind:"three",multiplier:10.2},{symbol:"horseshoe",label:"Horseshoe",kind:"three",multiplier:5.1},{symbol:"clover",label:"Clover",kind:"three",multiplier:3.4},{symbol:"clover",label:"Clover",kind:"two_clovers",multiplier:1.27}];
+var bal=1000, queue=[], calls=[], exits=[];
+window.__queue=queue; window.__calls=calls; window.__exits=exits;
+window.__lcHost={boot:{playerName:"Selam",bets:[1,2,5,10,20,50,100,200,500,1000],defaultBet:10,maxBet:1000,table:T,rtp:0.85,maxPayout:100000},
+ balance:function(){return Promise.resolve({balance:bal})},
+ spin:function(bet){calls.push(bet); if(bet>bal) return Promise.reject(new Error("insufficient")); var r=queue.shift()||{grid:[["clover"],["coin"],["gift"]],win:0,wins:[]};
+  if(r.error) return Promise.reject(new Error(r.error));
+  bal=Math.round((bal-bet+r.win)*100)/100; return new Promise(function(res){setTimeout(function(){r.balance=bal;res(r)},150)})},
+ openWallet:function(){exits.push("wallet")}, exit:function(p){exits.push(p||"lobby")}};
+</script><iframe id="f" style="width:100vw;height:100vh;border:0"></iframe>
+<script>
+fetch("../luckyclover/index.html").then(function(r){return r.text()}).then(function(h){h=h.replace("<head>",'<head><base href="'+new URL("../luckyclover/",location.href).href+'">');document.getElementById("f").srcdoc=h});
+</script></body></html>

@@ -1,0 +1,73 @@
+/* BETPRO FINAL SKIN -- loaded LAST (after kdm_neon.css). Visual only: no routes, math, payouts or API are touched.
+   Palette taken from the BetPro mockup: near-black green surfaces, neon green (#16e064) CTAs, white text, red LIVE/badges. */
+:root {
+  --bpf-bg: #07100c; --bpf-card: #101a16; --bpf-card2: #16231d; --bpf-line: #1f2f27; --bpf-line2: #2b4a3b;
+  --bpf-g: #16e064; --bpf-g2: #0aa845; --bpf-tx: #f2f7f4; --bpf-mu: #8da197; --bpf-red: #ff4757; --bpf-gold: #ffc83d;
+  --bpf-cta: linear-gradient(180deg, #2bf079 0%, #0fb84d 100%);
+  --k-bg: #07100c; --k-bg-2: #0a1612; --k-panel: #101a16; --k-panel-2: #16231d;
+  --k-line: rgba(22, 224, 100, .16); --k-line-2: rgba(22, 224, 100, .34);
+  --k-blue: #16e064; --k-blue-2: #16e064; --k-blue-soft: #8dffb9; --k-green: #16e064; --k-green-2: #0aa845;
+  --k-text: #f2f7f4; --k-muted: #8da197;
+  --bg: #07100c; --surface: #101a16; --surface-2: #16231d; --surface-3: #1b2c24;
+  --gold: #16e064; --gold-deep: #0aa845; --gold-soft: #8dffb9; --line: #1f2f27; --muted: #8da197;
+  --kn-bg: #07100c; --kn-bg2: #0c1a14; --kn-line: rgba(22, 224, 100, .34); --kn-gold: #16e064; --kn-violet: #0aa845;
+  --glow: 0 0 22px rgba(22, 224, 100, .3);
+}
+html, body { background: radial-gradient(900px 500px at 50% -10%, #0f3a24, #050a08 70%) fixed !important; color: var(--bpf-tx) !important; }
+body { background-image: none !important; }
+
+/* header */
+body #topbar { background: linear-gradient(#0a1612, rgba(7, 16, 12, .96)) !important; border-bottom: 1px solid var(--bpf-line) !important; box-shadow: none !important; }
+body #topbar .brand-lockup .brand-name { font-weight: 800 !important; letter-spacing: -.5px; }
+body #topbar .brand-lockup .brand-name b { color: var(--bpf-g) !important; }
+body #topbar .brand-lockup .brand-name::before { filter: hue-rotate(75deg) saturate(1.6) drop-shadow(0 0 6px rgba(22, 224, 100, .7)) !important; }
+body #topbar .brand-lockup .brand-tagline { display: none !important; }
+body #balance-pill { background: var(--bpf-card2) !important; border: 1px solid var(--bpf-line) !important; border-radius: 12px !important; box-shadow: none !important; }
+body #top-deposit-btn { border-radius: 10px !important; background: var(--bpf-g) !important; box-shadow: none !important; }
+body #top-deposit-btn::before { color: #032010 !important; }
+body #top-notification-btn .notif-dot { background: var(--bpf-red) !important; border-color: var(--bpf-bg) !important; box-shadow: none !important; }
+body #top-profile-btn #kdm-avatar { border-color: var(--bpf-g) !important; background: radial-gradient(#2c4a3a, #0d1a14) !important; }
+body #top-profile-btn::after { background: var(--bpf-g) !important; border-color: var(--bpf-bg) !important; }
+
+/* banner */
+#kn-hero { border: 1px solid var(--bpf-line2) !important; background: linear-gradient(100deg, #38352e 0%, #d9a412 38%, #0b2a1c 100%) !important; box-shadow: 0 0 24px rgba(22, 224, 100, .18) !important; }
+.kn-slide h2 b, .kn-slide.win .kn-amt { color: var(--bpf-g) !important; text-shadow: none; }
+.kn-slide p, .kn-slide.win .kn-where { color: #eeeae0 !important; }
+.kn-cta { background: var(--bpf-cta) !important; color: #032010 !important; border-radius: 12px !important; box-shadow: 0 6px 16px rgba(22, 224, 100, .35) !important; }
+.kn-dots i.on { background: var(--bpf-g) !important; }
+.kn-slide.win .kn-thumb { border-color: var(--bpf-g) !important; box-shadow: 0 0 16px rgba(22, 224, 100, .4) !important; background-color: #0d1a14 !important; }
+.kn-slide.win .kn-x { background: rgba(22, 224, 100, .18) !important; color: var(--bpf-g) !important; }
+.kn-live i { background: var(--bpf-g) !important; box-shadow: 0 0 10px var(--bpf-g) !important; }
+
+/* winners strip */
+body #page-lobby #wins-banner { background: var(--bpf-card) !important; border: 1px solid var(--bpf-line) !important; box-shadow: none !important; border-radius: 16px !important; }
+body #page-lobby #wins-banner .live-wins { background: rgba(22, 224, 100, .14) !important; color: var(--bpf-g) !important; }
+body .win-chip { background: var(--bpf-card2) !important; border: 1px solid var(--bpf-line) !important; }
+body .win-chip .amt { color: var(--bpf-g) !important; }
+
+/* category pills = Sports / Casino switch + sport chips look */
+#kn-pills button { background: var(--bpf-card) !important; border: 1px solid var(--bpf-line) !important; color: var(--bpf-mu) !important; border-radius: 12px !important; box-shadow: none !important; }
+#kn-pills button.on { background: var(--bpf-cta) !important; border-color: var(--bpf-g) !important; color: #032010 !important; box-shadow: 0 0 14px rgba(22, 224, 100, .35) !important; }
+body #page-lobby .section-title { color: var(--bpf-tx) !important; }
+body #page-lobby .view-all-btn { color: var(--bpf-g) !important; }
+body #game-search { background: var(--bpf-card) !important; border: 1px solid var(--bpf-line) !important; border-radius: 12px !important; color: var(--bpf-tx) !important; }
+
+/* game tiles: dark green frame (cover pictures stay as they are) */
+body #game-grid .game-card { border: 1px solid var(--bpf-line2) !important; border-radius: 16px !important; box-shadow: 0 8px 18px rgba(0, 0, 0, .5) !important; background: linear-gradient(160deg, #16301f, #0b1511) !important; }
+body #game-grid .game-card.kn-pic { border: 1px solid var(--bpf-line2) !important; box-shadow: 0 8px 18px rgba(0, 0, 0, .5), 0 0 12px rgba(22, 224, 100, .12) !important; }
+body #game-grid .kn-play { background: var(--bpf-cta) !important; color: #032010 !important; }
+body #game-grid .game-badge[data-b="hot"] { background: var(--bpf-red) !important; }
+
+/* bottom nav */
+body #bottom-nav { background: #09120e !important; border: 0 !important; border-top: 1px solid var(--bpf-line) !important; border-radius: 0 !important; box-shadow: none !important; }
+body #bottom-nav button { color: var(--bpf-mu) !important; }
+body #bottom-nav button.kdm-on, body #bottom-nav button.active { color: var(--bpf-g) !important; }
+body #bottom-nav button.kdm-on .nav-icon, body #bottom-nav button.active .nav-icon { background: transparent !important; box-shadow: none !important; color: var(--bpf-g) !important; }
+
+/* generic panels / cards / sheets / inputs across pages and games */
+.card, .panel, .modal, .sheet, .drawer, [class*="-card"]:not(.game-card):not(.win-chip) { border-color: var(--bpf-line) !important; }
+input, select, textarea { background-color: var(--bpf-card) !important; border-color: var(--bpf-line) !important; color: var(--bpf-tx) !important; }
+input:focus, select:focus, textarea:focus { border-color: var(--bpf-g) !important; outline: none; box-shadow: 0 0 0 2px rgba(22, 224, 100, .25) !important; }
+button.primary, .btn-primary, .cta, .bp-cta, [id$="-play"], [id$="-bet-btn"], .place-bet { background: var(--bpf-cta) !important; color: #032010 !important; border-color: transparent !important; }
+a { color: var(--bpf-g); }
+:focus-visible { outline: 2px solid var(--bpf-g); outline-offset: 2px; }

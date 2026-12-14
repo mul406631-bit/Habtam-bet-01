@@ -1,0 +1,42 @@
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+html,body{width:100%;height:100%;overflow:hidden;background:#12041c;touch-action:none;font:800 26px "Roboto Condensed","Arial Narrow","Helvetica Neue",Arial,sans-serif;color:#fff}
+#stage{position:absolute;left:50%;top:50%;width:1672px;height:941px;transform-origin:50% 50%;visibility:hidden}
+#c,#hud{position:absolute;left:0;top:0;width:1672px;height:941px}
+#hud{pointer-events:none}#hud>*{position:absolute;pointer-events:auto}
+button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}
+.hit{background:transparent;border-radius:18px}.hit:active{background:#ffffff26}
+.rnd{width:116px;height:116px;border-radius:50%}
+.gold{color:#ffd23a;font-weight:900;text-shadow:0 3px 0 #6a3a00,0 0 10px #ffb40066;pointer-events:none;white-space:nowrap}
+.gold em{font-style:normal;font-size:.5em;color:#ffe9a0;margin-left:6px}
+#bal{left:890px;top:26px;width:172px;height:46px;font-size:29px;line-height:46px}
+.jp{width:230px;height:42px;text-align:center;font-size:38px;line-height:42px;color:#fff3b8}
+#jg{left:1395px;top:214px}#jm{left:1414px;top:316px;width:198px}#jn{left:1414px;top:408px;width:198px}#js{left:1430px;top:498px;width:170px;font-size:35px}
+#wins{left:20px;top:298px;width:316px;height:346px;overflow:hidden;pointer-events:none}
+.wr{position:absolute;left:0;width:316px;height:70px;display:flex;align-items:center;gap:10px;transition:top .5s ease,opacity .5s;border-bottom:1px solid #ffffff14}
+.wr{gap:8px}.wr img{width:60px;height:60px;margin-left:6px;flex:none}.wr span{flex:1;font-size:23px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff}.wr b{font-size:21px;color:#ffe14a;font-weight:900;padding-right:6px;white-space:nowrap}.wr b em{font-style:normal;font-size:.55em;color:#ffe9a0;margin-left:3px}
+.wr.new{animation:wn .5s}.wr.me{background:linear-gradient(90deg,#2fa52a55,#0000)}
+@keyframes wn{from{opacity:0;transform:translateX(-40px)}}
+#betv{left:138px;top:840px;width:176px;height:58px;font-size:46px;line-height:58px;text-align:center}
+#mute{left:1440px;top:20px;width:64px;height:60px;pointer-events:none;display:none}
+#mute:after{content:"";position:absolute;left:-10px;top:26px;width:84px;height:6px;border-radius:3px;background:#ff3a3a;transform:rotate(-40deg);box-shadow:0 0 6px #000}
+.ov{display:none;border-radius:26px;font:900 46px "Roboto Condensed",Arial;text-align:center;pointer-events:none!important;text-shadow:0 3px 0 #0006;align-items:center;justify-content:center}
+#autoov{left:1094px;top:806px;width:158px;height:104px;background:linear-gradient(#ff6a4a,#a81818);border:3px solid #ffb0a0}
+#spinov{left:1448px;top:792px;width:210px;height:128px;border-radius:48px;background:linear-gradient(#ff6a4a,#a81818);border:5px solid #ffc0b0;font-size:60px}
+#fsb{left:560px;top:372px;width:560px;height:46px;display:none;text-align:center;font:900 28px/46px "Roboto Condensed","Arial Narrow",Arial,sans-serif;color:#fff3b8;border-radius:23px;background:linear-gradient(#a312c4,#5b0a78);border:3px solid #ffc61e;box-shadow:0 0 18px #ffb300aa;pointer-events:none;letter-spacing:.5px}
+/* ---- real-betting additions (the design above is unchanged) ---- */
+.wr.empty span{color:#ffffffaa;font-size:22px;text-align:center}
+.wr b{max-width:150px;overflow:hidden;text-overflow:ellipsis}
+#autoov{font-size:40px}
+#modal{position:fixed;inset:0;z-index:100;display:none;place-items:center;background:#000a}#modal.show{display:grid}
+.box{width:min(90vw,460px);max-height:82vh;overflow:auto;padding:20px;font-size:16px;line-height:1.5;background:linear-gradient(#2a0a4a,#12041c);border:3px solid #ffc61e;border-radius:20px;box-shadow:0 0 24px #ffb300aa;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-weight:800;color:#fff}
+.box h2{margin-bottom:10px;color:#ffd23a;font-size:22px}.box p{margin:6px 0}.box .note{opacity:.75;font-size:13px}
+.box table{width:100%;border-collapse:collapse;margin:8px 0;font-size:14px}.box td,.box th{padding:5px 6px;border-bottom:1px solid #ffc61e33;text-align:left;vertical-align:middle}
+.box td img{height:38px;width:auto;display:block}.box .win{color:#7dff6a}.box .lose{color:#ff9a8a}
+.box .x{display:block;margin:14px auto 0;padding:8px 28px;border-radius:20px;background:linear-gradient(#58f04a,#12a020);font-weight:900;font-size:16px}
+.mdl{display:block;width:100%;margin:8px 0;padding:11px 14px;border-radius:14px;background:linear-gradient(#4a2a9a,#1a0a50);border:2px solid #b79cff;font-weight:800;font-size:16px;text-align:left}
+.mdl.on{border-color:#7dff6a}.mdl.sec{background:linear-gradient(#3a2a10,#1a1004);border-color:#ffc61e}
+#toast{position:fixed;left:50%;bottom:12%;transform:translate(-50%,20px);opacity:0;z-index:90;background:#000d;border:2px solid #ffc61e;color:#ffe27a;padding:10px 18px;border-radius:30px;font:800 16px "Trebuchet MS",Arial,sans-serif;transition:.3s;pointer-events:none;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#toast.lose{border-color:#ff7a6a;color:#ffb0a0}#toast.win{border-color:#7dff6a;color:#c8ffb8}
+.gold,#wins{transition:opacity .3s}
+.dim .gold,.dim #wins{opacity:.18}

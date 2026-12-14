@@ -1,0 +1,66 @@
+/* TOLO BIRR THEME (navy blue + green) -- loaded LAST. Visual only; no routes, bets, payouts or API touched.
+   Remove the <link> in index.html to revert. */
+:root{
+  --tb-bg:#23211c; --tb-bg2:#322f29; --tb-card:#454239; --tb-card2:#d9a412;
+  --tb-line:#d9a412; --tb-blue:#efbe39; --tb-blue2:#c1b18c; --tb-grn:#22c55e; --tb-grn2:#15a34a;
+  --tb-mut:#d9cfb8; --tb-live:#e5333b; --tb-gold:#ffc83a;
+  --tb-grng:linear-gradient(180deg,#34d97a,#16a34a);
+  --tb-blug:linear-gradient(180deg,#efbe39,#e3ab12);
+  --tb-cardg:linear-gradient(180deg,#524e43,#3e3a32);
+  --tb-glow:0 0 18px rgba(239,190,57,.28);
+}
+html,body{background:var(--tb-bg)!important;color:#fff}
+body{background-image:radial-gradient(120% 45% at 50% -5%,#d9a412 0,transparent 70%)!important;font-family:"Poppins",system-ui,"Noto Sans Ethiopic",sans-serif}
+#content{background:transparent!important}
+
+/* header */
+#topbar{background:linear-gradient(180deg,#3e3a32,#23211c)!important;border-bottom:1px solid var(--tb-line)!important}
+.brand-mark{fill:url(#k-gold)}
+.brand-name{font-style:italic;font-weight:900!important;letter-spacing:.3px;color:#fff!important;-webkit-text-fill-color:#fff!important;background:none!important}
+.brand-name b{color:var(--tb-blue2)!important;-webkit-text-fill-color:var(--tb-blue2)!important}
+.brand-tagline{color:var(--tb-mut)!important}
+#balance-pill{background:rgba(0,0,0,.35)!important;border:1px solid var(--tb-blue)!important;color:#fff!important}
+#top-deposit-btn{background:var(--tb-grng)!important;color:#fff!important;border:0!important;font-weight:800;box-shadow:0 0 12px rgba(34,197,94,.4)}
+#kdm-avatar{background:var(--tb-blug)!important;color:#fff!important;border:2px solid var(--tb-blue2)!important}
+.notif-dot,.quick-new em{background:var(--tb-live)!important;color:#fff!important}
+
+/* hero, promo, wins, tiles */
+.reference-hero .hero-main,.reference-hero .hero-side{background:linear-gradient(110deg,#333029,#524e43 60%,#e3ab12)!important;border:1.5px solid var(--tb-blue)!important;box-shadow:var(--tb-glow)}
+.hero-cta,.kn-cta{background:var(--tb-grng)!important;color:#fff!important;font-weight:800!important;border:0!important}
+.sports-promo{background:linear-gradient(100deg,#272520,#524e43 60%,#e3ab12)!important;border:1.5px solid var(--tb-blue)!important;box-shadow:var(--tb-glow)}
+.sports-promo .sp-title span{color:var(--tb-grn)}
+#wins-banner{background:rgba(21,20,17,.6)!important;border:1.5px solid var(--tb-blue)!important}
+.quick-cabinet-btn{background:var(--tb-cardg)!important;border:1px solid var(--tb-line)!important;color:#fff!important;border-radius:14px!important}
+.quick-cabinet-btn:active,.quick-cabinet-btn:hover{border-color:var(--tb-blue2)!important}
+.quick-cabinet-btn .ico{color:var(--tb-blue2)!important;filter:drop-shadow(0 0 6px rgba(193,177,140,.45))}
+.quick-new{border-color:var(--tb-grn)!important}
+
+/* category pills + side nav */
+#kn-pills button{background:var(--tb-card)!important;border:1px solid var(--tb-line)!important;color:#fff!important}
+#kn-pills button.on{background:var(--tb-blug)!important;color:#fff!important;border-color:var(--tb-blue2)!important}
+#side-nav{background:var(--tb-bg2)!important;border-color:var(--tb-line)!important}
+#side-nav nav button{color:#f7f5f1!important}
+#side-nav nav button.active,#side-nav nav button:hover{background:var(--tb-blug)!important;color:#fff!important}
+#side-nav nav button .ico{color:var(--tb-blue2)}
+#side-nav nav button.active .ico,#side-nav nav button:hover .ico{color:#fff}
+.btn-primary,.primary-btn,button.primary{background:var(--tb-grng)!important;color:#fff!important;font-weight:800!important;border:0!important}
+
+/* promo cards row (Deposit / Invite / VIP) */
+.kb-promos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.kb-promo{position:relative;overflow:hidden;border:1px solid var(--tb-line);border-radius:14px;padding:12px 10px;text-align:left;color:#fff;background:linear-gradient(135deg,#3e3a32,#e3ab12);cursor:pointer}
+.kb-promo b{display:block;font:900 14px/1.15 system-ui;font-style:italic}
+.kb-promo small{display:block;margin:3px 0 8px;font:600 11px/1.25 system-ui;color:var(--tb-mut)}
+.kb-promo span{display:inline-block;padding:5px 12px;border-radius:999px;background:var(--tb-grng);color:#fff;font:800 12px system-ui}
+.kb-promo i{position:absolute;right:6px;top:4px;font-size:30px;font-style:normal;opacity:.9}
+
+/* ---- home rotating banner: BIG most-played game + admin pictures ---- */
+body #kn-hero{border:1.5px solid var(--tb-blue)!important;box-shadow:var(--tb-glow)}
+body #kn-hero .kn-slide.pop,body #kn-hero .kn-slide.ban{padding:0;min-height:200px;background:#322f29 center/cover no-repeat;align-items:flex-end;justify-content:flex-start}
+body #kn-hero .kn-slide.pop::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,17,15,.05) 25%,rgba(18,17,15,.92));pointer-events:none}
+body #kn-hero .kn-slide.pop .kn-mid{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:0 16px 28px;text-align:left;width:100%}
+.kn-pop-badge{padding:3px 10px;border-radius:999px;background:var(--tb-live);color:#fff;font:800 11px/1.4 system-ui;letter-spacing:.4px}
+.kn-pop-name{font:900 30px/1.05 "Inter",system-ui,sans-serif;color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.8)}
+.kn-pop-stat{font:700 13px/1.3 system-ui;color:var(--tb-blue2)}
+body #kn-hero .kn-slide.pop .kn-cta{margin-top:4px;padding:7px 18px!important;font-size:14px!important}
+body #kn-hero .kn-slide.ban{min-height:170px}
+@media(min-width:1024px){#pages{max-width:1100px;margin-inline:auto}}

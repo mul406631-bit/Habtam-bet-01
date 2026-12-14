@@ -1,0 +1,105 @@
+/* LIFE_BET THEME -- loaded LAST. Presentation only (no game, wallet or API logic).
+   Home = reference design: header (logo + balance + green "+" + bell), big banner carousel (promo / BIG WIN / top game),
+   chips (All Games / Hot / Popular / New / Top), game tiles with name + "Play Now" on the picture, floating bottom nav. */
+:root { --lb-gold: #ffc928; --lb-gold2: #f59e0b; --lb-line: rgba(208,196,167, .55); --lb-card: #2e2c26; --lb-bg: #181714; }
+html, body { background: radial-gradient(120% 55% at 50% 0%, #4a463d 0%, #2b2924 40%, var(--lb-bg) 100%) fixed !important; }
+
+/* ---------- header ---------- */
+body #topbar { background: linear-gradient(#37342d, rgba(24,23,20, .96)) !important; border-bottom: 1px solid var(--lb-line) !important; box-shadow: 0 6px 24px rgba(197,182,148, .28) !important; }
+body #topbar .brand-lockup .brand-name { font-weight: 900 !important; font-style: normal !important; letter-spacing: -.01em; }
+body #topbar .brand-lockup .brand-name b { color: var(--lb-gold) !important; -webkit-text-fill-color: var(--lb-gold) !important; }
+body #topbar .brand-lockup .brand-tagline { color: #fff !important; font-style: normal !important; font-weight: 600 !important; font-size: 10.5px !important; opacity: .9; }
+body #top-profile-btn { display: none !important; }
+body #top-deposit-btn { font-size: 0 !important; position: relative; }
+body #top-deposit-btn::before { content: "+" !important; position: absolute; inset: 0; display: grid; place-items: center; font: 900 26px/1 system-ui !important; color: #fff !important; }
+body #balance-pill { border-color: rgba(255, 201, 40, .6) !important; background: rgba(0, 0, 0, .45) !important; }
+body #top-notification-btn .notif-dot { border-color: #37342d !important; }
+
+/* ---------- Home layout: banner -> winners -> chips -> games (games are never pushed down by extras) ---------- */
+body #page-lobby.active { display: flex !important; flex-direction: column; }
+body #page-lobby > * { order: 20; }
+body #page-lobby > #kn-hero { order: 1; }
+body #page-lobby > #wins-banner { order: 2; }
+body #page-lobby > #rewards-lobby { order: 3; }
+body #page-lobby > .kb-promos { order: 4; }
+body #page-lobby > #kn-pills { order: 5; }
+body #page-lobby > .search-wrap { order: 6; }
+body #page-lobby > .section-heading-row { order: 7; }
+body #page-lobby > #game-grid { order: 8; }
+body.kdm-games-view #page-lobby > .kb-promos, body.kdm-games-view #page-lobby > #rewards-lobby { display: none !important; }
+
+/* ---------- big banner carousel ---------- */
+#kn-hero { min-height: 168px; border: 1.5px solid rgba(218,209,187, .75) !important; border-radius: 22px !important;
+  background: radial-gradient(90% 120% at 15% 50%, #e9b013 0%, #514c42 55%, #302d27 100%) !important; box-shadow: 0 0 26px rgba(197,182,148, .5), inset 0 0 40px rgba(255, 255, 255, .05) !important; }
+#kn-hero .kn-slide { min-height: 168px; padding: 14px 14px 26px; text-align: left; gap: 10px; }
+#kn-hero .kn-mid { text-align: left; }
+#kn-hero .kn-slide h2 { font: italic 900 27px/1.02 "Inter", system-ui, sans-serif; letter-spacing: -.01em; text-transform: uppercase; color: var(--lb-gold); text-shadow: 0 3px 12px rgba(0, 0, 0, .55); }
+#kn-hero .kn-slide h2 b { display: block; color: #fff; font-size: 22px; }
+#kn-hero .kn-slide.promo.cat h2 b { color: var(--lb-gold); font-size: 25px; }
+#kn-hero .kn-slide p { font: italic 700 13px/1.25 system-ui; color: #f3f0e8; margin: 4px 0 9px; }
+#kn-hero .kn-art { position: relative; flex: 0 0 38%; display: grid; place-items: center; font-size: 84px; line-height: 1; filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .55)); animation: kn-float 3.2s ease-in-out infinite; }
+#kn-hero .kn-art i { position: absolute; right: -2px; bottom: 2px; font-size: 38px; font-style: normal; }
+#kn-hero .kn-art u { position: absolute; left: 0; top: 6px; font-size: 30px; text-decoration: none; }
+#kn-hero .kn-cta { background: linear-gradient(#ffe36a, #f5a30b) !important; font-size: 15px !important; box-shadow: 0 4px 14px rgba(255, 170, 20, .5); }
+/* winner slide: game picture on the left, amount big on the right */
+#kn-hero .kn-slide.win .kn-thumb { flex: 0 0 42%; width: auto; height: 118px; border-radius: 16px; border: 2px solid var(--lb-gold); background-size: cover; background-position: center; font-size: 56px; }
+#kn-hero .kn-slide.win .kn-tag { display: inline-block; padding: 2px 10px; border-radius: 999px; background: rgba(255, 201, 40, .18); color: var(--lb-gold); font: 900 11px/1.5 system-ui; letter-spacing: .05em; }
+#kn-hero .kn-slide.win .kn-amt { font-size: 29px; margin-top: 3px; }
+#kn-hero .kn-slide.win .kn-who { font-size: 14px; }
+#kn-hero .kn-slide.win .kn-where { font-size: 12.5px; margin-bottom: 6px; }
+#kn-hero .kn-slide.win .kn-where b { color: #fff; }
+#kn-hero .kn-live { display: none !important; }
+/* top / admin picture slides: picture fills the card, text sits on a purple fade */
+#kn-hero .kn-slide.pop, #kn-hero .kn-slide.feat { background-size: cover; background-position: center; }
+#kn-hero .kn-slide.pop::before, #kn-hero .kn-slide.feat::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(32,30,26, .15) 0%, rgba(32,30,26, .15) 30%, rgba(32,30,26, .88) 100%); }
+#kn-hero .kn-slide.pop .kn-mid, #kn-hero .kn-slide.feat .kn-mid { position: relative; margin-left: 42%; text-align: left; }
+#kn-hero .kn-pop-name { display: block; font: italic 900 26px/1.05 "Inter", system-ui, sans-serif; color: var(--lb-gold); text-shadow: 0 3px 12px rgba(0, 0, 0, .6); text-transform: uppercase; }
+#kn-hero .kn-pop-badge { display: inline-block; padding: 2px 10px; border-radius: 999px; background: #e11d2e; color: #fff; font: 900 11px/1.5 system-ui; letter-spacing: .05em; margin-bottom: 4px; }
+#kn-hero .kn-pop-stat { display: block; font: 700 12px/1.3 system-ui; color: #f3f0e8; margin: 3px 0 8px; }
+#kn-hero .kn-feat-name { display: block; font: italic 900 24px/1.1 system-ui; color: var(--lb-gold); margin-bottom: 8px; text-shadow: 0 3px 10px rgba(0, 0, 0, .6); }
+.kn-dots i.on { background: var(--lb-gold) !important; }
+
+/* ---------- winners strip (rotating, real data) ---------- */
+body #page-lobby #wins-banner { background: linear-gradient(#37342d, #22201c) !important; border: 1.5px solid rgba(255, 201, 40, .55) !important; border-radius: 18px !important; margin: 0 0 10px !important; }
+body .win-chip { border-color: rgba(255, 201, 40, .55) !important; background: linear-gradient(#4c483f, #2f2d27) !important; }
+
+/* ---------- chips ---------- */
+#kn-pills { margin: 0 0 10px; padding-right: 8px; }
+#kn-pills button { height: 38px !important; font-size: 14px !important; font-weight: 800 !important; color: #fff !important; background: rgba(46,44,38, .9) !important; border: 1.5px solid rgba(208,196,167, .4) !important; }
+#kn-pills button.on { background: linear-gradient(#ffe36a, #f5a30b) !important; color: #2b1500 !important; border-color: #ffe9a0 !important; box-shadow: 0 0 16px rgba(255, 190, 40, .55) !important; }
+body #game-search { background: rgba(46,44,38, .9) !important; border-color: var(--lb-line) !important; margin-bottom: 4px; }
+body #page-lobby .section-title { font-size: 19px !important; }
+body #page-lobby .view-all-btn { color: var(--lb-gold) !important; }
+
+/* ---------- game tiles: picture + name + Play Now (reference look), 3 per row on phones ---------- */
+body #game-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 9px !important; }
+@media (min-width: 560px) { body #game-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; } }
+@media (min-width: 900px) { body #game-grid { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; } }
+@media (max-width: 330px) { body #game-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+body #game-grid .game-card { aspect-ratio: 1 / 1.12 !important; border-radius: 16px !important; border: 1.5px solid rgba(218,209,187, .7) !important; box-shadow: 0 0 12px rgba(197,182,148, .4), 0 8px 18px rgba(0, 0, 0, .45) !important; }
+body #game-grid .game-card.kn-art { background: var(--kn-art) center / cover no-repeat, linear-gradient(160deg, var(--card-c1, #d9a412), var(--card-c2, #272520)) !important; }
+body #game-grid .game-card.kn-art .game-thumb { display: none !important; }
+body #game-grid .game-card.kn-art .game-name { display: block !important; bottom: 25px; font-size: 11.5px; padding: 16px 3px 2px; background: linear-gradient(transparent, rgba(19,18,16, .88)); text-shadow: 0 2px 6px #000; }
+body #game-grid .game-card.kn-art .kn-play { display: block !important; bottom: 5px; font-size: 10.5px; padding: 3px 11px; }
+body #game-grid .game-card.kn-art .game-badge { display: block !important; }
+body #game-grid .game-badge[data-b="hot"] { background: #e11d2e !important; color: #fff !important; }
+body #game-grid .game-badge[data-b="new"] { background: #16a34a !important; color: #fff !important; }
+
+/* ---------- bottom nav ---------- */
+body #bottom-nav { background: linear-gradient(#37342d, #1e1c18) !important; border: 1.5px solid var(--lb-line) !important; box-shadow: 0 -4px 26px rgba(197,182,148, .4) !important; }
+body #bottom-nav button { color: #e4dece !important; }
+body #bottom-nav button.kdm-on, body #bottom-nav button.active { color: #fff !important; }
+body #bottom-nav button.kdm-on .nav-icon, body #bottom-nav button.active .nav-icon { background: linear-gradient(#c6b795, #e9b013) !important; box-shadow: 0 0 18px rgba(201,187,154, .7) !important; }
+
+/* ---------- Deposit / Invite / VIP cards (were unstyled) ---------- */
+.kb-promos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 12px 0; }
+.kb-promo { position: relative; overflow: hidden; border: 1.5px solid rgba(218,209,187, .6); border-radius: 16px; padding: 11px 9px 10px; text-align: left; color: #fff; cursor: pointer;
+  background: linear-gradient(145deg, #d9a412, #2e2c26); box-shadow: 0 0 12px rgba(197,182,148, .35); }
+.kb-promo i { position: absolute; right: 6px; top: 4px; font-size: 28px; font-style: normal; opacity: .95; }
+.kb-promo b { display: block; font: italic 900 14px/1.1 system-ui; color: var(--lb-gold); text-transform: uppercase; }
+.kb-promo small { display: block; margin: 4px 0 8px; font: 600 10.5px/1.25 system-ui; color: #ede9de; }
+.kb-promo span { display: inline-block; padding: 4px 10px; border-radius: 999px; background: linear-gradient(#ffe36a, #f5a30b); color: #2b1500; font: 900 11px system-ui; }
+
+/* ---------- RTP badge: only on Home/Games, small, bottom-left above the nav (it used to cover the header buttons) ---------- */
+#rtp-badge { display: none !important; }
+body:has(#page-lobby.active) #rtp-badge { display: block !important; top: auto !important; right: auto !important; left: 10px !important; bottom: 92px !important; opacity: .8; font-size: 11px !important; }

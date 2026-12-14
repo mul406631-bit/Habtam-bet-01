@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="am">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Drone Arena</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-phase="betting">
+<canvas id="gl"></canvas>
+<div id="fade"></div>
+<div id="flash"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2a0"/><stop offset=".45" stop-color="#ffc21c"/><stop offset="1" stop-color="#e0700a"/></linearGradient>
+<linearGradient id="ice" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#7fe0ff"/><stop offset="1" stop-color="#0c86e8"/></linearGradient>
+<linearGradient id="red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4a3d"/><stop offset="1" stop-color="#a30a12"/></linearGradient>
+<pattern id="check" width="26" height="26" patternUnits="userSpaceOnUse"><rect width="26" height="26" fill="#f4f4f8"/><path d="M0 0h13v13H0zM13 13h13v13H13z" fill="#17121a"/></pattern>
+</defs></svg>
+<div id="hud">
+  <header id="topbar">
+    <div id="brand"><i data-icon="crown"></i><span><b>TOLO</b>BIRR</span></div>
+    <div class="pill" id="who"><i class="face" data-icon="avatar"></i><span><b><span id="pname"></span><u></u></b><small id="pid"></small></span></div>
+    <div class="pill" id="money"><i data-icon="coin"></i><strong id="balance">0.00</strong><button class="round" data-panel="wallet" aria-label="Open wallet">+</button></div>
+    <div id="tools">
+      <button class="tool" data-panel="settings" aria-label="Settings"><i data-icon="gear"></i></button>
+      <button class="tool exit" data-panel="exit" aria-label="Exit"><i data-icon="power"></i></button>
+    </div>
+  </header>
+
+  <svg id="logo" viewBox="0 0 690 250" role="img" aria-label="Drone Arena. Race, fly, win big">
+    <g stroke="#e8b23a" stroke-width="8" stroke-linecap="round"><path d="M120 180L62 22M570 180L628 22"/></g>
+    <g fill="url(#gold)" stroke="#7a3d00" stroke-width="2"><circle cx="60" cy="17" r="9"/><circle cx="630" cy="17" r="9"/></g>
+    <g fill="url(#check)" stroke="#17121a" stroke-width="3" stroke-linejoin="round">
+      <path d="M64 28C34 54 14 16 2 44L30 124C50 98 82 140 112 112Z"/>
+      <path d="M626 28c30 26 50-12 62 16l-28 80c-20-26-52 16-82-12Z"/>
+    </g>
+    <g font-family="'Arial Black','Roboto',Arial,sans-serif" font-weight="900" font-style="italic" text-anchor="middle" paint-order="stroke" stroke-linejoin="round">
+      <text x="338" y="92" font-size="96" textLength="400" lengthAdjust="spacingAndGlyphs" fill="#041c5a" stroke="#041c5a" stroke-width="22" dy="7">DRONE</text>
+      <text x="338" y="92" font-size="96" textLength="400" lengthAdjust="spacingAndGlyphs" fill="url(#ice)" stroke="#0a3d9f" stroke-width="12">DRONE</text>
+      <text x="350" y="182" font-size="108" textLength="430" lengthAdjust="spacingAndGlyphs" fill="#4a1400" stroke="#4a1400" stroke-width="22" dy="7">ARENA</text>
+      <text x="350" y="182" font-size="108" textLength="430" lengthAdjust="spacingAndGlyphs" fill="url(#gold)" stroke="#7a2800" stroke-width="12">ARENA</text>
+    </g>
+    <path d="M122 196H568L550 220L568 244H122L142 220Z" fill="url(#red)" stroke="#ffc21c" stroke-width="4" stroke-linejoin="round"/>
+    <text x="345" y="231" text-anchor="middle" font-family="'Arial Black',Arial,sans-serif" font-weight="900" font-style="italic" font-size="30" textLength="356" lengthAdjust="spacingAndGlyphs" fill="#fff" stroke="#4a0006" stroke-width="5" paint-order="stroke">Race • Fly • <tspan fill="#ffd62e">Win Big!</tspan></text>
+  </svg>
+  <div id="progress"><div id="track"></div></div>
+  <div id="boxes">
+    <div class="box"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="23" r="14" fill="#fff" stroke="#ffc62a" stroke-width="4"/><path d="M20 23V14M20 23l6 3M15 4h10M20 4v5" stroke="#35135f" stroke-width="3" fill="none" stroke-linecap="round"/></svg><div><span>Race Time</span><strong id="time">00:52</strong></div></div>
+    <div class="box"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 4v33" stroke="#ffc62a" stroke-width="3.5" stroke-linecap="round"/><path d="M8 6h28v20H8z" fill="#fff"/><path d="M8 6h7v7H8zM22 6h7v7h-7zM15 13h7v6h-7zM29 13h7v6h-7zM8 19h7v7H8zM22 19h7v7h-7z" fill="#16101f"/></svg><div><span>Lap</span><strong id="lap">1/3</strong></div></div>
+  </div>
+  <div id="wait"><span id="waitlabel">Race starts in</span><strong id="left">00:15</strong></div>
+  <section id="leaders" class="panel"><h2><i data-icon="crown"></i>Recent Wins</h2><ol id="toplist"></ol></section>
+
+  <div id="standings" class="panel"><h2>Standings</h2><ol id="rows"></ol></div>
+  <div id="ticket" class="panel" hidden></div>
+  <div id="marker" hidden>▼</div>
+  <div id="count" hidden></div>
+  <div id="toast" hidden>FINAL LAP!</div>
+  <div id="callout" hidden></div>
+  <div id="result" class="panel" hidden><h2 id="wintitle"></h2><ol id="podium"></ol></div>
+  <div id="cams">
+    <button data-view="auto" class="on">Auto</button>
+    <button data-view="chase">Chase</button>
+    <button data-view="side">Side</button>
+    <button data-view="close">Close</button>
+    <button data-view="front">Front</button>
+    <button data-view="top">Top</button>
+  </div>
+  <section id="pick" class="panel"><h2>Select Drone</h2><div id="drones"></div></section>
+  <section id="betbox" class="panel"><h2>Your Bet <small id="odds"></small></h2>
+    <button id="minus" class="round" aria-label="Lower bet">−</button>
+    <div><strong id="amount">10.00</strong><small>Birr</small></div>
+    <button id="plus" class="round" aria-label="Raise bet">+</button>
+  </section>
+  <div id="placewrap">
+    <svg class="flag" viewBox="0 0 90 120" aria-hidden="true"><path d="M62 24L72 84" stroke="#e8b23a" stroke-width="7" stroke-linecap="round"/><path d="M64 28C44 44 22 4 4 22L18 84C38 66 56 104 78 90Z" fill="url(#check)" stroke="#17121a" stroke-width="2.5"/></svg>
+    <svg class="flag right" viewBox="0 0 90 120" aria-hidden="true"><path d="M62 24L72 84" stroke="#e8b23a" stroke-width="7" stroke-linecap="round"/><path d="M64 28C44 44 22 4 4 22L18 84C38 66 56 104 78 90Z" fill="url(#check)" stroke="#17121a" stroke-width="2.5"/></svg>
+    <button id="place"><span id="placetext">PLACE BET</span><small id="placesub"></small></button>
+  </div>
+  <nav id="nav" aria-label="Pages">
+    <button data-panel="home"><i data-icon="home"></i>Home</button>
+    <button data-panel="bets"><i data-icon="trophy"></i>My Bets</button>
+    <button data-panel="history"><i data-icon="bars"></i>Race History</button>
+    <button data-panel="wallet"><i data-icon="wallet"></i>Wallet</button>
+  </nav>
+  <svg id="ribbon" viewBox="0 0 360 120" aria-hidden="true">
+    <path d="M70 14L4 34L22 96L96 70Z" fill="url(#check)" stroke="#17121a" stroke-width="2.5"/>
+    <g transform="rotate(-5 200 62)"><path d="M52 24H346L326 60L346 98H52L72 60Z" fill="url(#red)" stroke="#ffc21c" stroke-width="5" stroke-linejoin="round"/>
+    <text x="200" y="80" text-anchor="middle" font-family="'Arial Black',Arial,sans-serif" font-weight="900" font-style="italic" font-size="52" textLength="226" lengthAdjust="spacingAndGlyphs" fill="url(#gold)" stroke="#4a1400" stroke-width="9" paint-order="stroke" stroke-linejoin="round">Win Big!</text></g>
+  </svg>
+
+  <div id="payout" hidden><button id="pclose" aria-label="Close">×</button><b id="ptitle"></b><strong id="pamount"></strong><span id="ptext"></span></div>
+  <div id="coins" aria-hidden="true"></div>
+  <div id="modal" hidden><div class="sheet panel" role="dialog" aria-labelledby="mtitle"><header><h2 id="mtitle"></h2><span id="mtime"></span><button id="mclose" aria-label="Close">×</button></header><div id="mbody"></div></div></div>
+  <div id="msg" role="status"></div>
+  <button id="mute"></button>
+</div>
+<div id="loading">ድሮኖቹ እየተዘጋጁ ነው…</div>
+<div id="rotate"><div class="phone"></div>ስልኩን ወደ ጎን ያዙሩ</div>
+<script src="js/math.js"></script>
+<script src="js/geometry.js"></script>
+<script src="js/textures.js"></script>
+<script src="js/track.js"></script>
+<script src="js/renderer.js"></script>
+<script src="js/arena.js"></script>
+<script src="js/drone.js"></script>
+<script src="js/effects.js"></script>
+<script src="js/api.js"></script>
+<script src="js/race.js"></script>
+<script src="js/lights.js"></script>
+<script src="js/director.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/hud.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

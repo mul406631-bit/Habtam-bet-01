@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Baccarat Live Game</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#14041f">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="cv"></canvas>
+
+  <button id="logo" class="logo"><img src="assets/img/logo.png" alt="Baccarat Live Game"></button>
+  <button id="wallet" class="wallet"><img src="assets/img/coin.png" alt=""><b id="balance">0.00</b><em>ETB</em><i>+</i></button>
+  <button id="bRank" class="tb" style="left:514px"><img src="assets/img/iTrophy.png" alt=""><span>Ranking</span></button>
+  <button id="bBonus" class="tb" style="left:598px"><img src="assets/img/iGift.png" alt=""><span>Bonuses</span></button>
+  <button id="bSound" class="tb" style="left:681px"><img id="sndImg" src="assets/img/iSound.png" alt=""><span id="sndTxt">Sound</span></button>
+  <button id="menu" class="tb menu" style="left:765px" aria-label="Menu"><i></i><i></i><i></i></button>
+
+  <aside id="road" class="panel"><h4>Roadmap</h4><div class="lg"><span><i class="bd P">P</i>Player</span><span><i class="bd B">B</i>Banker</span><span><i class="bd T">T</i>Tie</span></div><div id="beads"></div></aside>
+  <aside id="recent" class="panel"><h4>Recent Results</h4><div id="rlist"></div></aside>
+
+  <div id="zones"><button id="zP" class="zone" aria-label="Player"></button><button id="zT" class="zone" aria-label="Tie"></button><button id="zB" class="zone" aria-label="Banker"></button></div>
+  <button id="status" class="status"></button>
+  <button id="clear" class="pill" style="left:10px">&#10005; Clear</button><button id="rebet" class="pill" style="left:70px">&#8635; Rebet</button>
+
+  <div id="betPanel" class="betp"><span class="lbl">Bet Amount</span><div class="row"><button id="amMinus" class="sq">&minus;</button><button id="amBox" class="box"><b id="amVal">50.00</b><em>ETB</em></button><button id="amPlus" class="sq">+</button></div></div>
+  <div id="chips"></div>
+  <button id="bP" class="bb p" style="left:565px;width:87px"><img src="assets/img/iPlayer.png" alt=""><b>Player</b></button>
+  <button id="bB" class="bb b" style="left:657px;width:83px"><img src="assets/img/iBanker.png" alt=""><b>Banker</b></button>
+  <button id="bT" class="bb t" style="left:745px;width:83px"><img src="assets/img/iTie.png" alt=""><b>Tie</b></button>
+
+<div id="scrim"></div>
+<aside id="drawer">
+  <h3>Menu</h3>
+  <button data-act="sound"><span>Sound</span><em id="swSound" class="sw"></em></button>
+  <button data-act="haptic"><span>Vibration</span><em id="swHaptic" class="sw"></em></button>
+  <button data-act="history"><span>Round History</span></button>
+  <button data-act="ranking"><span>Ranking</span></button>
+  <button data-act="rules"><span>How to Play</span></button>
+  <button data-act="fullscreen"><span>Fullscreen</span></button>
+  <button data-act="exit"><span>Back to Lobby</span></button>
+</aside>
+<div id="modalRoot"></div>
+<div id="toastRoot"></div>
+</div>
+<script src="js/config.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
